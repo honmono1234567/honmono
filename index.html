@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 인문학 강연회 「혼모노」</title>
+<meta name="claude:search" content="성해나 소설집 『혼모노』를 다룬 2026 인문학 강연회 소개 페이지. 일시와 장소, 강연 소개, 네 개의 질문, 자주 묻는 질문, 사전 신청서가 한 페이지에 있다. 신청서에서 방청객이 요즘의 고민(직접 적는 기타 포함)과 관심사, 듣고 싶은 이야기를 남긴다. 검은 바탕에 주황 포인트, 모노스페이스 섹션 번호, 둥근 다크 카드와 점선 그리드 흐름도를 쓴 테크 에이전시풍 랜딩 페이지.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+/* VOICE: 어둡고 단단한 테크 에이전시 톤(Conduit)에 문학 강연의 문장을 얹는다
+   IDEA: '가짜 나 → 진짜 나'로 흐르는 워크플로 다이어그램. 고민이 입력되고 강연이 처리한다
+   PICTURE: 점선 그리드 캔버스 위 노드 카드(가짜의 나 → 혼모노 강연 → 진짜의 나), 가운데 포스터 카드
+   COLOUR and TYPE: #0b0b0c 바탕, #f1efe9 글자, 주황 #ff5a1f 하나 / Pretendard 600 타이트 + JetBrains Mono·나눔고딕코딩 라벨
+   LAYOUT: 고정 내비 → 히어로+흐름도 → 키워드 흐름 → [01] 소개(크림 밴드) → [02] 네 개의 질문 → [03] 안내 카드 → [04] 신청 → [05] FAQ → 푸터 */
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#111113;--card:#151517;--card2:#1b1b1e;--line:#26262a;--line2:#333338;--ink:#f1efe9;--mute:#9b9a96;--dim:#6b6a67;--acc:#ff5a1f;--acc2:#ff7a45;--ok:#3ecf72;--cream:#efece5;--cink:#141413}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+.mono{font-family:"JetBrains Mono","Nanum Gothic Coding",ui-monospace,monospace;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.h2{font:600 clamp(32px,4.4vw,58px)/1.06 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.acc{color:var(--acc)}
+.lead{color:var(--mute);font-size:17px;line-height:1.65;margin:0;max-width:30em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:6px 6px 6px 18px;border-radius:12px;font:600 15px/1 "Pretendard Variable",Pretendard,sans-serif;text-decoration:none;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.btn i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--card2);font-style:normal;font-size:15px;transition:transform .25s}
+.btn:hover i{transform:rotate(45deg)}
+.btn.o{background:var(--acc);border-color:var(--acc);color:#140904}
+.btn.o i{background:#140904;color:var(--acc)}
+.btn.o:hover{background:var(--acc2)}
+.sec{border-top:1px solid var(--line);padding-block:clamp(80px,10vw,140px)}
+.tag{display:flex;align-items:center;gap:10px;color:var(--mute);margin:0 0 28px}
+.tag::before{content:"";width:6px;height:6px;background:var(--acc);border-radius:1px}
+.tag b{color:var(--acc);font-weight:500}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 60px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+@media(max-width:820px){.head{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>try{var R=document.documentElement;R.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("build")}catch(e){}</script>
+</head>
+<body>
+<style>
+.build .bt:not(.built){opacity:0;transform:translateY(8px)}
+.bt{transition:opacity .45s ease,transform .45s ease}
+.build h1 .w{animation:none;opacity:1;transform:none}
+.blayer{position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.cur{position:absolute;left:0;top:0;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .4s;will-change:transform}
+.cur svg{display:block;width:16px;height:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.cur .ib{display:none;width:2px;height:22px;background:var(--c);margin:-4px 0 0 0;box-shadow:-4px 0 0 -1px transparent}
+.cur .ib::before,.cur .ib::after{content:"";position:absolute;left:-3px;width:8px;height:2px;background:var(--c)}
+.cur .ib::before{top:-4px}.cur .ib::after{top:16px}
+.cur.t svg{display:none}.cur.t .ib{display:block;position:relative}
+.cur b{position:absolute;left:14px;top:16px;background:var(--c);color:#111;font:500 11px/1 "JetBrains Mono","Nanum Gothic Coding",monospace;padding:4px 6px;border-radius:5px;white-space:nowrap}
+.selb{position:absolute;border:1px solid var(--c);width:0;height:0;transition:width .45s cubic-bezier(.3,.7,.2,1),height .45s cubic-bezier(.3,.7,.2,1),opacity .35s}
+.selb i{position:absolute;width:7px;height:7px;background:#fff;border:1px solid var(--c)}
+.selb i:nth-child(1){left:-4px;top:-4px}.selb i:nth-child(2){right:-4px;top:-4px}.selb i:nth-child(3){left:-4px;bottom:-4px}.selb i:nth-child(4){right:-4px;bottom:-4px}
+.selb em{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);background:var(--c);color:#111;font:500 11px/1 "JetBrains Mono",monospace;font-style:normal;padding:4px 6px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .2s .2s}
+.selb.go em{opacity:1}.selb.out{opacity:0}
+.lbl{display:inline-grid;height:1.2em;line-height:1.2;overflow:hidden}
+.lbl>span{display:block;transition:transform .38s cubic-bezier(.3,.7,.2,1)}
+a:hover>.lbl>span,button:hover>.lbl>span{transform:translateY(-100%)}
+.spot{background-image:radial-gradient(380px circle at var(--mx,50%) var(--my,-400px),rgba(255,90,31,.11),transparent 65%)!important}
+.spot:hover{border-color:#3b3b41!important}
+</style>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em}
+.logo span{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--acc);color:#140904;font-size:14px}
+.logo sup{font-size:10px;color:var(--mute);margin-left:-6px}
+.menu{display:flex;gap:30px}
+.menu a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
+.menu a:hover{color:var(--ink)}
+.right{justify-self:end;display:flex;align-items:center;gap:18px}
+.live{display:flex;align-items:center;gap:8px;color:var(--mute);white-space:nowrap}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(62,207,114,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(62,207,114,0)}100%{box-shadow:0 0 0 0 rgba(62,207,114,0)}}
+.nav .btn{min-height:44px}
+.oplink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;text-decoration:none;color:var(--mute)}
+.oplink::before{content:"";width:9px;height:7px;border:1.5px solid currentColor;border-radius:2px;box-shadow:0 -4px 0 -1.5px transparent;background:linear-gradient(currentColor,currentColor) 50% 50%/2px 2px no-repeat}
+.oplink:hover{color:var(--ink);border-color:#4a4a50}
+@media(max-width:560px){.oplink{padding:0 10px}.oplink::before{display:none}.right{gap:8px}}
+@media(max-width:980px){.menu{display:none}.nav .wrap{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:560px){.live{display:none}.nav .btn{padding-left:14px;font-size:14px}}
+</style>
+<nav class="nav" aria-label="주요 메뉴"><div class="wrap">
+  <a class="logo" href="#top"><span>혼</span>혼모노<sup>®</sup></a>
+  <div class="menu"><a href="#about">소개</a><a href="#questions">네 개의 질문</a><a href="#info">안내</a><a href="#faq">FAQ</a></div>
+  <div class="right"><span class="live mono" id="live">12.10 THU 19:00</span><a class="oplink mono" href="#operator">로그인</a><a class="btn o" href="#apply">사전 신청 <i>↗</i></a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(60px,8vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;top:-30%;height:80%;background:radial-gradient(50% 55% at var(--gx,40%) var(--gy,30%),rgba(255,90,31,.2),transparent 70%);pointer-events:none;transition:background .2s}
+.hero .wrap{position:relative}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;background:rgba(21,21,23,.6);color:var(--mute);flex-wrap:wrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.badge em{font-style:normal;color:var(--ink);border-left:1px solid var(--line2);padding-left:10px}
+h1{font:600 clamp(48px,8.6vw,124px)/.98 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.05em;margin:34px 0 30px;text-wrap:balance}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.25em);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.herorow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.herorow{grid-template-columns:1fr}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <span class="badge mono">2026 인문학 강연회 <em>성해나 소설집 『혼모노』</em></span>
+  <h1 aria-label="혼모노인 줄 알았는데, 모조리 가짜였다."><span class="w" style="animation-delay:.05s">혼모노인</span> <span class="w" style="animation-delay:.12s">줄</span> <span class="w" style="animation-delay:.19s">알았는데,</span> <span class="w" style="animation-delay:.26s">모조리</span> <span class="w acc" style="animation-delay:.36s">가짜</span><span class="w" style="animation-delay:.42s">였다.</span></h1>
+  <div class="herorow">
+    <p class="lead">잘 보이려고 애썼던 나, 괜찮은 척 버텨왔던 나, 남들이 원하는 모습으로 살아온 나. 감추고 감추다 사라진 진짜 내 모습을 함께 찾아봐요.</p>
+    <div class="ctas"><a class="btn o" href="#apply">사전 신청하기 <i>↗</i></a><a class="btn" href="#info">강연 안내 <i>↗</i></a></div>
+  </div>
+</div></header>
+
+<style>
+.canvaswrap{padding-bottom:clamp(60px,8vw,100px)}
+.canvas{position:relative;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle,#2a2a2e 1px,transparent 1.2px) 0 0/22px 22px,var(--bg2);padding:clamp(22px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,5vw,72px);align-items:center;overflow:hidden}
+.col{display:grid;gap:14px;position:relative}
+.colt{color:var(--dim);margin:0 0 4px}
+.node{position:relative;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;transition:border-color .4s,box-shadow .4s}
+.node.on{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.12)}
+.node .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);font:600 14px/1 "Pretendard Variable",Pretendard,sans-serif}
+.node b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.node small{display:block;color:var(--dim);font-size:11px;margin-top:3px}
+.node .done{margin-left:auto;color:var(--ok);font-size:10px;opacity:0;transition:opacity .3s}
+.node.ok .done{opacity:1}
+.left .node::after,.rightc .node::before{content:"";position:absolute;top:50%;width:clamp(22px,5vw,72px);height:1px;background:repeating-linear-gradient(90deg,#4a4a50 0 5px,transparent 5px 10px);animation:march .7s linear infinite}
+.left .node.on::after,.rightc .node.on::before{background:repeating-linear-gradient(90deg,var(--acc) 0 5px,transparent 5px 10px)}
+@keyframes march{to{background-position:10px 0}}
+.left .node::after{left:100%}.rightc .node::before{right:100%}
+.core{background:var(--card);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.core .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.core .top b{display:flex;align-items:center;gap:10px;font-weight:600}
+.core .top b span{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--acc);color:#140904;font-size:13px}
+.run{color:var(--ok);display:flex;align-items:center;gap:6px}
+.run::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.core figure{margin:0;aspect-ratio:16/10;overflow:hidden;position:relative}
+.core img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.core .step{padding:14px 16px 6px;color:var(--acc);font:500 13px/1.4 "JetBrains Mono","Nanum Gothic Coding",monospace;min-height:2.2em}
+.core .pills{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 14px}
+.core .pills span{border:1px solid var(--line2);border-radius:6px;padding:4px 8px;color:var(--mute);font-size:11px;transition:all .3s}
+.core .pills span.on{border-color:var(--acc);color:var(--ink);background:rgba(255,90,31,.12)}
+.core .tick{padding:0 16px 12px;color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.core .tick::first-letter{color:var(--ok)}
+.core .log{border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:11px}
+.core .log b{color:var(--ink);font-weight:500}
+@media(max-width:900px){.canvas{grid-template-columns:1fr}.left .node::after,.rightc .node::before{display:none}.core{order:-1}}
+</style>
+<section class="canvaswrap" aria-label="가짜 나에서 진짜 나로 가는 흐름"><div class="wrap">
+  <div class="canvas">
+    <div class="col left">
+      <p class="colt mono">Input · 가짜의 나</p>
+      <div class="node" data-i="0"><span class="ic">1</span><div><b>잘 보이려고 애썼던 나</b><small class="mono">mask · 인정</small></div><span class="done mono">DONE</span></div>
+      <div class="node" data-i="1"><span class="ic">2</span><div><b>괜찮은 척 버텨왔던 나</b><small class="mono">mask · 버팀</small></div><span class="done mono">DONE</span></div>
+      <div class="node" data-i="2"><span class="ic">3</span><div><b>남들이 원하는 모습의 나</b><small class="mono">mask · 기대</small></div><span class="done mono">DONE</span></div>
+    </div>
+    <div class="core">
+      <div class="top"><b><span>혼</span>혼모노 강연</b><span class="run mono">12.10 · 19:00</span></div>
+      <figure><img src="crop-apple.jpg" alt="초록 사과를 붉게 칠하는 붓 — 강연 포스터의 한 장면"></figure>
+      <p class="step" id="step" aria-live="off">→ 감춰둔 모습을 꺼내는 중</p>
+      <div class="pills mono" id="pills"><span class="on">알아차림</span><span>들여다봄</span><span>벗어냄</span><span>마주함</span></div>
+      <div class="tick mono" id="tick"></div>
+      <div class="log mono"><span>장소 <b>아이플렉스</b></span><span id="dd2"></span></div>
+    </div>
+    <div class="col rightc">
+      <p class="colt mono">Output · 진짜의 나</p>
+      <div class="node" data-o="0"><span class="ic">↺</span><div><b>가짜를 벗고</b><small class="mono">남이 정해준 답 내려놓기</small></div><span class="done mono">DONE</span></div>
+      <div class="node" data-o="1"><span class="ic">◐</span><div><b>진짜 나를 마주하다</b><small class="mono">감춰둔 나 꺼내기</small></div><span class="done mono">DONE</span></div>
+      <div class="node" data-o="2"><span class="ic">✦</span><div><b>나만의 답을 찾다</b><small class="mono">나답게 사는 법</small></div><span class="done mono">DONE</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.strip{border-top:1px solid var(--line);padding:28px 0;overflow:hidden}
+.strip p{text-align:center;color:var(--dim);margin:0 0 18px}
+.track{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite}
+.track span{font:600 22px/1 "Pretendard Variable",Pretendard,sans-serif;color:#57565a;letter-spacing:-.02em;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<section class="strip" aria-label="함께 나눌 고민들">
+  <p class="mono">이런 고민을 함께 나눠요</p>
+  <div class="track" id="track" aria-hidden="true"></div>
+</section>
+
+<style>
+.about{background:var(--cream);color:var(--cink);border-top:0}
+.about .tag{color:#6b6a66}
+.about .lead{color:#55544f}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(36px,6vw,90px);align-items:start}
+.items{display:grid;gap:10px;margin-top:36px}
+.it{display:flex;gap:14px;align-items:center;border:1px solid #d8d4ca;background:#f6f4ef;border-radius:14px;padding:16px 18px;font:600 18px/1.35 "Pretendard Variable",Pretendard,sans-serif}
+.it span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--cink);color:var(--cream);font:500 12px/1 "JetBrains Mono",monospace}
+.it s{text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.pcard{background:var(--cink);border-radius:22px;padding:10px;box-shadow:0 30px 60px rgba(20,20,19,.18)}
+.pcard img{display:block;width:100%;height:auto;border-radius:14px}
+.pcard figcaption{display:flex;justify-content:space-between;color:#9b9a96;padding:12px 8px 4px}
+.pcard figcaption b{color:var(--acc);font-weight:500}
+.quote{margin-top:34px;font:600 clamp(22px,2.4vw,30px)/1.3 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.02em}
+@media(max-width:820px){.ag{grid-template-columns:1fr}.pcard{max-width:440px}}
+</style>
+<section class="sec about" id="about"><div class="wrap">
+  <div class="ag">
+    <div>
+      <p class="tag mono"><b>[01]</b> 강연 소개</p>
+      <h2 class="h2">감추고 감추다 보니, 진짜 내 모습은 어디로 사라진 걸까?</h2>
+      <div class="items">
+        <div class="it"><span>01</span><s>잘 보이려고 애썼던 나</s></div>
+        <div class="it"><span>02</span><s>괜찮은 척 버텨왔던 나</s></div>
+        <div class="it"><span>03</span><s>남들이 원하는 모습으로 살아온 나</s></div>
+      </div>
+      <p class="quote">이제는 남이 정해준 답이 아닌,<br>나만의 답을 찾아볼 시간.</p>
+    </div>
+    <figure class="pcard" style="margin:0"><img src="poster.jpg" width="905" height="1280" alt="초록 사과를 붉게 칠하는 화가가 그려진 성해나 소설집 『혼모노』 문학 강연 포스터"><figcaption class="mono"><span>Poster</span><b>혼 · 모 · 노</b></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.st{border-top:1px solid var(--line2);padding-top:20px}
+.st:first-child{border-top-color:var(--acc)}
+.st .r{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:22px}
+.st .r b{color:var(--acc);font-weight:500}
+.st h3{margin:0 0 12px;font:600 24px/1.2 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.02em}
+.st p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="questions"><div class="wrap">
+  <div class="head"><div><p class="tag mono"><b>[02]</b> 네 개의 질문</p><h2 class="h2">가짜를 벗고,<br><span class="acc">진짜 나</span>를 마주하기까지.</h2></div><p class="lead">강연에 오기 전, 마음속으로 한 번씩 던져보면 좋은 질문들이에요.</p></div>
+  <div class="steps">
+    <div class="st"><div class="r mono"><b>01</b><span>알아차림</span></div><h3>나는 언제 애쓰나요?</h3><p>잘 보이려고 나도 모르게 힘을 주는 순간을 떠올려 봐요.</p></div>
+    <div class="st"><div class="r mono"><b>02</b><span>들여다봄</span></div><h3>무엇을 감췄나요?</h3><p>괜찮은 척하느라 꺼내지 못한 마음이 있었는지 살펴봐요.</p></div>
+    <div class="st"><div class="r mono"><b>03</b><span>벗어냄</span></div><h3>누구의 답인가요?</h3><p>지금의 내 모습이 남들이 원해서 고른 답은 아닌지 물어봐요.</p></div>
+    <div class="st"><div class="r mono"><b>04</b><span>마주함</span></div><h3>나만의 답은요?</h3><p>가짜를 벗은 뒤에 남는, 진짜 나의 대답을 찾아봐요.</p></div>
+  </div>
+</div></section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,30px);min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.sc b{font:600 clamp(40px,5vw,64px)/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.sc:first-child b{color:var(--acc)}
+.sc span{color:var(--dim)}
+.infog{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px);align-items:stretch}
+.infog .l{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+@media(max-width:820px){.infog{grid-template-columns:1fr}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.sc{min-height:150px}}
+</style>
+<section class="sec" id="info"><div class="wrap">
+  <div class="infog">
+    <div class="l"><div><p class="tag mono"><b>[03]</b> 강연 안내</p><h2 class="h2">목요일 저녁,<br>아이플렉스에서.</h2></div>
+      <div><p class="lead" style="margin-bottom:22px">성해나 소설집 『혼모노』를 함께 읽으며, 가짜와 진짜 사이의 나를 이야기하는 인문학 강연이에요.</p><a class="btn o" href="#apply">사전 신청하기 <i>↗</i></a></div></div>
+    <div class="stats">
+      <div class="sc"><b>12.10</b><span class="mono">2026년 · 목요일</span></div>
+      <div class="sc"><b>19:00</b><span class="mono">저녁 일곱 시 시작</span></div>
+      <div class="sc"><b style="font-size:clamp(30px,3.6vw,46px)">아이플렉스</b><span class="mono">장소</span></div>
+      <div class="sc"><b id="dd">D-1</b><span class="mono">강연까지</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.applyg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px);align-items:start}
+.applyg .l{position:sticky;top:110px}
+.note{margin-top:28px;display:grid;gap:10px}
+.note div{display:flex;gap:10px;color:var(--mute);font-size:14.5px}
+.note div::before{content:"✓";color:var(--acc);flex:none}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.4vw,36px)}
+form{display:grid;gap:26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fl{display:grid;gap:8px}
+.lab{font:600 16px/1.4 "Pretendard Variable",Pretendard,sans-serif}
+.lab .req{color:var(--acc);margin-left:3px}
+.hint{color:var(--dim);font-size:11.5px;margin:-4px 0 2px}
+input[type=text],select,textarea{width:100%;font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:48px;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#5d5c5a}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(-45deg,transparent 50%,var(--mute) 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+select option{background:#151517;color:#f1efe9}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
+textarea{min-height:120px;resize:vertical}
+.agebox{position:relative}.agebox input{padding-right:40px}.agebox span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+input[type=number]{width:100%;font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:48px;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+label.chip{position:relative;cursor:pointer}
+label.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+label.chip span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);color:var(--mute);font-size:14.5px;transition:all .18s}
+label.chip:hover span{border-color:#55555b;color:var(--ink)}
+label.chip input:checked+span{background:rgba(255,90,31,.14);border-color:var(--acc);color:var(--ink)}
+label.chip input:checked+span::before{content:"✓";color:var(--acc);font-size:12px}
+label.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+label.chip.etc span{border-style:dashed}
+.etcbox{display:none;margin-top:10px;position:relative}
+.etcbox.on{display:block;animation:up .3s ease both}
+.etcbox input{padding-left:62px}
+.etcbox em{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--acc);pointer-events:none}
+.count{color:var(--dim);font-size:11px;text-align:right}
+.checks{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:22px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mute);cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.check .req{color:var(--acc)}
+.end{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn[disabled]{opacity:.5;cursor:wait}
+.msg{margin:0;font-size:14px;color:var(--mute)}
+.msg.err{color:var(--acc2)}
+.done{display:none}
+.done .big{font:600 clamp(28px,3.4vw,40px)/1.15 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}
+.done .run{margin:0}
+@media(max-width:820px){.applyg{grid-template-columns:1fr}.applyg .l{position:static}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="apply"><div class="wrap">
+  <div class="applyg">
+    <div class="l">
+      <p class="tag mono"><b>[04]</b> 사전 신청</p>
+      <h2 class="h2">당신의 <span class="acc">진짜</span> 고민을 들려주세요.</h2>
+      <p class="lead" style="margin-top:20px">강연 전에 여러분의 이야기를 먼저 듣고 싶어요. 남겨주신 고민과 관심사는 강연을 준비하는 데 쓰입니다.</p>
+      <div class="note"><div>2–3분이면 충분해요</div><div>보낸 뒤에도 언제든 고칠 수 있어요</div><div>동의한 경우에만 익명으로 소개돼요</div></div>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <div class="two">
+          <div class="fl"><label class="lab" for="name">이름<span class="req">*</span></label><input id="name" type="text" maxlength="30" autocomplete="name" placeholder="이름을 적어주세요" required></div>
+          <div class="fl"><label class="lab" for="contact">연락처<span class="req">*</span></label><input id="contact" type="text" maxlength="60" autocomplete="tel" inputmode="tel" placeholder="전화번호나 이메일" required></div>
+        </div>
+        <div class="two">
+          <div class="fl"><label class="lab" for="age">나이</label><div class="agebox"><input id="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="예: 27"><span>세</span></div></div>
+          <div class="fl"><label class="lab" for="read">『혼모노』를 읽어보셨나요?</label><select id="read"><option value="">선택 안 함</option><option>다 읽었어요</option><option>읽는 중이에요</option><option>아직 안 읽었어요</option></select></div>
+        </div>
+        <div class="fl" role="group" aria-labelledby="lw">
+          <span class="lab" id="lw">요즘 마음을 차지하는 고민<span class="req">*</span></span>
+          <p class="hint mono">여러 개 골라도 돼요 · 없으면 ‘기타’에 직접 적어주세요</p>
+          <div class="chips" id="worries"></div>
+          <div class="etcbox" id="etcbox"><em class="mono">기타</em><input id="etc" type="text" maxlength="60" placeholder="나의 고민을 직접 적어주세요" aria-label="기타 고민 직접 입력"></div>
+        </div>
+        <div class="fl" role="group" aria-labelledby="li">
+          <span class="lab" id="li">더 듣고 싶은 이야기</span>
+          <div class="chips" id="interests"></div>
+        </div>
+        <div class="fl"><label class="lab" for="fake">내가 감추고 있는 ‘가짜 나’는 어떤 모습인가요?</label><p class="hint mono">잘 보이려고, 괜찮은 척하려고 쓰고 있는 가면</p><textarea id="fake" maxlength="600" placeholder="편하게 적어주세요"></textarea><div class="count mono" data-for="fake"></div></div>
+        <div class="fl"><label class="lab" for="question">강연자에게 묻고 싶은 질문</label><textarea id="question" maxlength="400" style="min-height:96px"></textarea><div class="count mono" data-for="question"></div></div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="share"> 남긴 고민을 강연 중에 이름 없이(익명으로) 소개해도 괜찮아요.</label>
+          <label class="check"><input type="checkbox" id="agree"> <span>강연 준비를 위해 위 내용을 모으고, 강연이 끝나면 지우는 데 동의합니다.<span class="req">*</span></span></label>
+        </div>
+        <div class="end"><button class="btn o" type="submit" id="btn">신청서 보내기 <i>↗</i></button><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="done" id="done" role="status">
+        <span class="run mono">신청 완료</span>
+        <p class="big">고마워요, <span id="doneName"></span>님.<br>이야기가 잘 전해졌어요.</p>
+        <p class="lead">12월 10일(목) 저녁 7시, 아이플렉스에서 만나요.</p>
+        <button type="button" class="btn" id="edit" style="margin-top:24px">신청 내용 고치기 <i>↗</i></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px)}
+.faqg .l{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;cursor:pointer;font:600 18px/1.4 "Pretendard Variable",Pretendard,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line2);border-radius:8px;font-style:normal;transition:transform .25s,border-color .25s,color .25s}
+details[open] summary i{transform:rotate(45deg);border-color:var(--acc);color:var(--acc)}
+details p{margin:-6px 0 24px;color:var(--mute);max-width:36em}
+@media(max-width:820px){.faqg{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="faq"><div class="wrap">
+  <div class="faqg">
+    <div class="l"><div><p class="tag mono"><b>[05]</b> FAQ</p><h2 class="h2">궁금한 점,<br>미리 답했어요.</h2></div><a class="btn" href="#apply">신청서로 가기 <i>↗</i></a></div>
+    <div>
+      <details open><summary>신청서는 왜 받나요?<i>+</i></summary><p>강연 전에 방청객의 고민과 관심사를 먼저 듣고, 그 이야기를 바탕으로 강연을 준비하기 위해서예요.</p></details>
+      <details><summary>제가 쓴 고민이 강연에서 공개되나요?<i>+</i></summary><p>‘익명으로 소개해도 괜찮아요’에 체크한 경우에만, 이름 없이 소개될 수 있어요. 체크하지 않으면 강연 준비에만 쓰여요.</p></details>
+      <details><summary>보낸 신청서를 고칠 수 있나요?<i>+</i></summary><p>네. 이 페이지를 다시 열면 내가 쓴 신청서가 그대로 보이고, ‘신청 내용 고치기’로 언제든 바꿀 수 있어요.</p></details>
+      <details><summary>고민이 목록에 없으면요?<i>+</i></summary><p>‘기타’를 누르면 입력칸이 열려요. 나의 고민을 직접 적어주세요.</p></details>
+      <details><summary>남긴 정보는 어떻게 되나요?<i>+</i></summary><p>강연 준비에만 쓰이고, 강연이 끝나면 지워요.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:rgba(5,5,6,.72);backdrop-filter:blur(8px)}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:min(100%,440px);background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:30px 26px 26px;box-shadow:0 40px 80px rgba(0,0,0,.6);animation:up .35s ease both}
+.mbox h3{font:600 28px/1.15 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;margin:18px 0 10px}
+.mbox p{color:var(--mute);margin:0 0 20px}
+.mbox p b{color:var(--ink);font-weight:600}
+.mx{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--mute);font-size:20px;cursor:pointer}
+.mx:hover{color:var(--ink)}
+.lgf{display:grid;gap:14px;background:none!important;border:0!important;padding:0!important;border-radius:0}
+.fl[hidden]{display:none!important}
+.lgf .btn{justify-self:start;margin-top:4px}
+.lgf input[type=password]{width:100%;font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:48px}
+.lgf input[type=password]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
+.lgst{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--bg2);border-radius:12px;padding:12px 14px;margin-bottom:18px;color:var(--mute)}
+.lgst span{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.lgst.ok span{background:var(--ok)}.lgst.no span{background:var(--acc)}
+.lgmsg{margin:14px 0 0!important;font-size:14px;min-height:1.4em}
+.lgmsg.err{color:var(--acc2)}
+body.opmode>*:not(.op):not(.modal):not(script):not(style){display:none!important}
+.op[hidden]{display:none}
+.opbar{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.opbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;height:72px}
+.opbar .logo em{font-style:normal;color:var(--acc);border:1px solid rgba(255,90,31,.4);border-radius:6px;padding:3px 7px;margin-left:4px;font-size:11px}
+.opr{display:flex;align-items:center;gap:16px}
+.opmain{padding-top:48px;padding-bottom:100px}
+.ophead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ophead .lead{font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpis .sc{min-height:150px}
+.opgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel h3{margin:0 0 16px;color:var(--dim)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ptop h3{margin:0}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14px;margin:9px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--acc);min-width:2px;transition:width .5s}
+.bar i.z{background:var(--line2)}
+.bar b{text-align:right;font:500 13px/1 "JetBrains Mono",monospace;color:var(--mute)}
+.etcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.etcs span{border:1px dashed var(--line2);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--mute)}
+.slist{display:grid;gap:8px}
+.slist div{border-left:2px solid var(--acc);padding:6px 0 6px 14px;color:var(--ink);white-space:pre-wrap}
+.slist div small{display:block;color:var(--dim);font:500 11px/1.4 "JetBrains Mono",monospace;margin-bottom:2px}
+.tools{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:6px}
+.tools .check{white-space:nowrap}
+.cnt{color:var(--dim);margin:10px 0 12px}
+.cards{display:grid;gap:8px}
+.app{border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.app summary{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) auto;gap:14px;align-items:center;padding:14px 16px;font:inherit;cursor:pointer}
+.app summary h4{margin:0;font:600 16px/1.3 "Pretendard Variable",Pretendard,sans-serif}
+.app summary h4 small{display:block;font:400 11px/1.4 "JetBrains Mono",monospace;color:var(--dim);margin-top:3px}
+.app .tg{display:flex;flex-wrap:wrap;gap:5px}
+.app .tg span{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 9px;color:var(--mute)}
+.app .tg span.e{border-style:dashed}
+.app .tg span.s{border-color:rgba(62,207,114,.5);color:var(--ok)}
+.app summary i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:8px;transition:transform .25s}
+.app[open] summary i{transform:rotate(45deg);border-color:var(--acc);color:var(--acc)}
+.app .body{padding:4px 16px 18px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.app dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:12px 0 0}
+.app dt{color:var(--dim);font:500 11.5px/1.6 "JetBrains Mono","Nanum Gothic Coding",monospace}
+.app dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.app .del{justify-self:start;background:none;border:1px solid var(--line2);color:var(--mute);border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;font:inherit;font-size:14px}
+.app .del:hover{border-color:var(--acc);color:var(--acc)}
+.empty{border:1px dashed var(--line2);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+.csvbox{width:100%;min-height:140px;margin-top:12px;font:12px/1.5 "JetBrains Mono",monospace}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.opgrid{grid-template-columns:1fr}}
+@media(max-width:620px){#opPw{display:none}.tools{grid-template-columns:1fr}.app summary{grid-template-columns:minmax(0,1fr) auto}.app .tg{grid-column:1/-1;grid-row:2}.app dl{grid-template-columns:1fr;gap:2px}.app dd{margin-bottom:8px}.opr .live{display:none}}
+</style>
+<style>
+footer{border-top:1px solid var(--line);padding-top:clamp(70px,9vw,120px);overflow:hidden}
+.fg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 60px}
+.fg .lead{margin:22px 0 28px}
+.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fc p{margin:0 0 14px;color:var(--dim)}
+.fc a,.fc span{display:block;text-decoration:none;color:var(--mute);padding:3px 0;font-size:15px}
+.fc a:hover{color:var(--ink)}
+.giant{font:700 clamp(120px,30vw,420px)/.8 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.07em;margin:clamp(50px,7vw,90px) 0 0;background:linear-gradient(180deg,#d8d6d0 0%,#55544f 55%,var(--bg) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(12%);user-select:none;white-space:nowrap}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);border-top:1px solid var(--line);padding:20px 0 26px;position:relative;background:var(--bg)}
+@media(max-width:820px){.fg{grid-template-columns:1fr}}
+@media(max-width:460px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer><div class="wrap">
+  <div class="fg">
+    <div><h2 class="h2">가짜를 벗고,<br>진짜 나를 만나러.</h2><p class="lead">12월 10일 목요일 저녁 7시, 아이플렉스에서 기다릴게요.</p><a class="btn o" href="#apply">사전 신청하기 <i>↗</i></a></div>
+    <div class="fc">
+      <div><p class="mono">Sitemap</p><a href="#about">소개</a><a href="#questions">네 개의 질문</a><a href="#info">안내</a><a href="#faq">FAQ</a></div>
+      <div><p class="mono">Date</p><span>2026.12.10 (목)</span><span>19:00</span></div>
+      <div><p class="mono">Place</p><span>아이플렉스</span><p class="mono" style="margin-top:22px">Staff</p><a href="#operator">로그인 →</a></div>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">혼모노</div>
+  <div class="fb mono"><span>© 2026 인문학 강연회 「혼모노」</span><span>성해나 소설집 『혼모노』 문학 강연</span></div>
+</div></footer>
+
+<div class="modal" id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="mbox spot">
+    <button type="button" class="mx" id="lgX" aria-label="닫기">×</button>
+    <span class="badge mono" id="lgB">Sign in</span>
+    <h3 id="lgT">로그인</h3>
+    <p id="lgP">아이디와 비밀번호를 입력하면 신청서를 모아 보는 화면으로 이동해요.</p>
+    <form id="lgF" class="lgf" novalidate>
+      <label class="fl"><span class="lab">아이디</span><input type="text" id="lgId" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40" required></label>
+      <label class="fl"><span class="lab">비밀번호</span><input type="password" id="lgPw" autocomplete="current-password" maxlength="64" required></label>
+      <label class="fl" id="lgPw2W" hidden><span class="lab">비밀번호 확인</span><input type="password" id="lgPw2" autocomplete="new-password" maxlength="64"></label>
+      <button type="submit" class="btn o" id="lgGo">로그인 <i>↗</i></button>
+    </form>
+    <p class="lgmsg" id="lgMsg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="modal" id="cfm" hidden role="dialog" aria-modal="true" aria-labelledby="cfT">
+  <div class="mbox"><h3 id="cfT">신청서를 지울까요?</h3><p id="cfP"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn o" id="cfY">지우기 <i>↗</i></button><button type="button" class="btn" id="cfN">취소 <i>↗</i></button></div></div>
+</div>
+
+<div class="op" id="op" hidden>
+  <header class="opbar"><div class="wrap">
+    <a class="logo" href="#top"><span>혼</span>혼모노 <em class="mono">운영자</em></a>
+    <div class="opr"><span class="live mono" id="opLive">실시간 연결 중</span><button type="button" class="btn" id="opPw">비밀번호 바꾸기 <i>↗</i></button><button type="button" class="btn" id="opOut">로그아웃 <i>↗</i></button></div>
+  </div></header>
+  <main class="wrap opmain">
+    <div class="ophead"><div><p class="tag mono"><b>[OP]</b> 신청 현황</p><h2 class="h2">신청서 <span class="acc" id="opTotal">0</span>건</h2></div><p class="lead" id="opUpd">새 신청서가 들어오면 바로 반영돼요.</p></div>
+    <div class="kpis">
+      <div class="sc spot"><b id="kTotal">0</b><span class="mono">전체 신청</span></div>
+      <div class="sc spot"><b id="kShare">0</b><span class="mono">익명 소개 동의</span></div>
+      <div class="sc spot"><b id="kRead">0</b><span class="mono">『혼모노』 다 읽음</span></div>
+      <div class="sc spot"><b id="kEtc">0</b><span class="mono">기타 고민 작성</span></div>
+    </div>
+    <div class="opgrid">
+      <section class="panel spot"><h3 class="mono">요즘의 고민</h3><div id="sw"></div><div class="etcs" id="etcs"></div></section>
+      <section class="panel spot"><h3 class="mono">듣고 싶은 이야기</h3><div id="si"></div></section>
+      <section class="panel spot"><h3 class="mono">나이대</h3><div id="sa"></div></section>
+      <section class="panel spot"><h3 class="mono">『혼모노』 읽음</h3><div id="sr"></div></section>
+    </div>
+    <section class="panel spot" style="margin-top:12px">
+      <div class="ptop"><h3 class="mono">강연에서 소개해도 되는 이야기 · 익명</h3><button type="button" class="btn" id="cpShare">이름 없이 복사 <i>↗</i></button></div>
+      <div id="shareList" class="slist"></div>
+    </section>
+    <section class="panel" style="margin-top:12px">
+      <div class="ptop"><h3 class="mono">신청서 목록</h3><button type="button" class="btn" id="cpCsv">표로 복사 (CSV) <i>↗</i></button></div>
+      <div class="tools">
+        <input type="text" id="q" placeholder="이름, 고민, 질문으로 찾기" aria-label="신청서 검색">
+        <select id="fw" aria-label="고민으로 거르기"><option value="">모든 고민</option></select>
+        <label class="check"><input type="checkbox" id="fs"> 익명 소개 동의만</label>
+      </div>
+      <p class="mono cnt" id="cnt"></p>
+      <div class="cards" id="cards"></div>
+      <textarea id="csvBox" class="csvbox" readonly hidden aria-label="복사용 표"></textarea>
+    </section>
+  </main>
+</div>
+
+<div class="blayer" id="blayer" aria-hidden="true"></div>
+<script>
+{
+const WORRIES=["인간관계","자존감","진로·일","가족","연애·사랑","SNS 속 나","번아웃","외로움","남과의 비교","미래에 대한 불안"];
+const INTERESTS=["작품 속 인물 이야기","작가의 창작 과정","진짜와 가짜의 경계","나답게 사는 법","관계 속의 가면","문학으로 나를 읽기"];
+const ETC="기타";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=(el,list,name,etc)=>{el.innerHTML=list.map((t,i)=>`<label class="chip"><input type="checkbox" name="${name}" id="${name}${i}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("")+(etc?`<label class="chip etc"><input type="checkbox" name="${name}" id="${name}etc" value="${ETC}" aria-controls="etcbox"><span>＋ 기타</span></label>`:"")};
+chips($("worries"),WORRIES,"w",true);chips($("interests"),INTERESTS,"i",false);
+
+// 기타 입력칸
+const etcCb=$("wetc"),etcBox=$("etcbox"),etcIn=$("etc");
+const syncEtc=focus=>{etcBox.classList.toggle("on",etcCb.checked);if(etcCb.checked&&focus)etcIn.focus()};
+etcCb.addEventListener("change",()=>syncEtc(true));
+etcIn.addEventListener("input",()=>{if(etcIn.value.trim()&&!etcCb.checked){etcCb.checked=true;syncEtc(false)}});
+
+// 키워드 흐름
+const kw=WORRIES.concat(["진짜와 가짜의 경계","관계 속의 가면","나답게 사는 법"]);
+$("track").innerHTML=kw.concat(kw).map(k=>`<span>${esc(k)}</span>`).join("");
+
+// D-day
+const ev=new Date(2026,11,10,19,0),now=new Date();
+const day0=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate());
+const dd=Math.round((day0(ev)-day0(now))/864e5);
+const ddTxt=dd>0?`D-${dd}`:dd===0?"D-DAY":"END";
+$("dd").textContent=ddTxt;$("dd2").innerHTML=`강연까지 <b>${esc(ddTxt)}</b>`;
+$("live").textContent=dd>0?`12.10 THU 19:00 · ${ddTxt}`:dd===0?"TODAY 19:00":"12.10 강연 종료";
+
+// 흐름도 애니메이션
+const ins=[...document.querySelectorAll("[data-i]")],outs=[...document.querySelectorAll("[data-o]")],pills=[...$("pills").children];
+const STEPS=["→ 감춰둔 모습을 꺼내는 중","→ 애써온 이유를 들여다보는 중","→ 남이 정해준 답을 내려놓는 중","→ 나만의 답을 마주하는 중"];
+let k=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tick=()=>{const s=k%8,a=s%4;ins.forEach((n,i)=>{n.classList.toggle("on",s<3&&i===s);n.classList.toggle("ok",s<4?i<s:true)});outs.forEach((n,i)=>{n.classList.toggle("on",s>=4&&s-4===i);n.classList.toggle("ok",s>=4&&i<s-4)});pills.forEach((p,i)=>p.classList.toggle("on",i===a));$("step").textContent=STEPS[a];k++};
+const EVENTS=["mask.found 인정받고_싶은_마음","mask.found 괜찮은_척","mask.found 남의_기대","self.reflect 감춘_것","answer.drop 남이_정한_답","self.meet 진짜_나","answer.found 나만의_답","session.loop 다시_처음부터"];
+const pad=n=>String(n).padStart(2,"0");
+let typer=null;
+const typeStep=txt=>{clearInterval(typer);if(reduce){$("step").textContent=txt;return}let i=0;$("step").textContent="";typer=setInterval(()=>{i++;$("step").textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(typer)},28)};
+const tick2=()=>{const s=(k-1+8)%8;const d=new Date();$("tick").textContent=`● ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${EVENTS[s]}`;typeStep(STEPS[s%4])};
+tick();tick2();if(!reduce)setInterval(()=>{tick();tick2()},1600);
+
+// 글자 수
+document.querySelectorAll(".count").forEach(c=>{const t=$(c.dataset.for);const up=()=>c.textContent=`${t.value.length} / ${t.maxLength}`;t.addEventListener("input",up);up()});
+
+const msg=(t,err)=>{$("msg").textContent=t;$("msg").className="msg"+(err?" err":"")};
+const picked=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
+const setPicked=(n,vals)=>document.querySelectorAll(`input[name=${n}]`).forEach(x=>x.checked=(vals||[]).includes(x.value));
+
+// ===== 저장소 설정 =====
+// GitHub Pages 등 다른 곳에 올릴 때: 구글 시트 Apps Script 웹 앱 주소를 아래에 넣으세요.
+const CONFIG={SHEET_API:""};
+const API=(CONFIG.SHEET_API||"").trim();
+let db=null,uid=null,usr=null,mode="none"; // "claude" | "sheet" | "none"
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const myKey=(()=>{let k=LS.get("hm_key");if(!k){k=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));LS.set("hm_key",k)}return k})();
+async function api(action,payload){const r=await fetch(API,{method:"POST",body:JSON.stringify({action,...payload})});const j=await r.json();if(!j.ok){const e=new Error(j.error||"fail");e.code=j.error;throw e}return j}
+const ready=(async()=>{
+  try{
+    const c=window.claude;
+    if(c&&c.use){
+      const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
+      if(d&&u){db=d;usr=u;uid=await u.id();mode="claude";
+        const snap=await db.doc("applications/"+uid).get();
+        if(snap.exists){fill(snap.data());showDone(snap.data().name)}
+        return}
+    }
+  }catch(e){}
+  if(API){mode="sheet";const last=LS.get("hm_last");if(last){fill(last);showDone(last.name)}}
+})();
+// 작성 중인 내용 임시 저장 (새로고침해도 사라지지 않게)
+const DRAFT_IDS=["name","contact","age","read","fake","question","etc"];
+const saveDraft=()=>{if($("f").style.display==="none")return;LS.set("hm_draft",{...Object.fromEntries(DRAFT_IDS.map(i=>[i,$(i).value])),worries:picked("w"),interests:picked("i"),share:$("share").checked,agree:$("agree").checked})};
+$("f").addEventListener("input",saveDraft);$("f").addEventListener("change",saveDraft);
+(()=>{const d=LS.get("hm_draft");if(!d)return;DRAFT_IDS.forEach(i=>{if(d[i]!=null)$(i).value=d[i]});setPicked("w",d.worries);setPicked("i",d.interests);$("share").checked=!!d.share;$("agree").checked=!!d.agree;syncEtc(false);document.querySelectorAll("textarea").forEach(t=>t.dispatchEvent(new Event("input")))})();
+
+function fill(v){$("name").value=v.name||"";$("contact").value=v.contact||"";$("age").value=/^\d+$/.test(String(v.age||""))?v.age:"";$("read").value=v.read||"";$("fake").value=v.fake||"";$("question").value=v.question||"";$("share").checked=!!v.share;$("agree").checked=!!v.agree;setPicked("w",v.worries);setPicked("i",v.interests);etcIn.value=v.worryEtc||"";syncEtc(false);document.querySelectorAll("textarea").forEach(t=>t.dispatchEvent(new Event("input")))}
+function showDone(n){$("doneName").textContent=n||"";$("f").style.display="none";$("done").style.display="block"}
+$("edit").addEventListener("click",()=>{$("done").style.display="none";$("f").style.display="grid";msg("");$("name").focus()});
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const w=picked("w"),etcTxt=etcIn.value.trim();
+  const ageN=$("age").value.trim();
+  const v={name:$("name").value.trim(),contact:$("contact").value.trim(),age:ageN,read:$("read").value,worries:w,worryEtc:w.includes(ETC)?etcTxt:"",interests:picked("i"),fake:$("fake").value.trim(),question:$("question").value.trim(),share:$("share").checked,agree:$("agree").checked};
+  if(!v.name){msg("이름을 적어주세요.",true);$("name").focus();return}
+  if(!v.contact){msg("연락처를 적어주세요.",true);$("contact").focus();return}
+  if(ageN&&!(/^\d+$/.test(ageN)&&+ageN>=1&&+ageN<=120)){msg("나이는 1~120 사이 숫자로 적어주세요.",true);$("age").focus();return}
+  if(!w.length){msg("고민을 하나 이상 고르거나 ‘기타’에 적어주세요.",true);$("w0").focus();return}
+  if(w.includes(ETC)&&!etcTxt){msg("‘기타’ 고민을 직접 적어주세요.",true);etcIn.focus();return}
+  if(!v.agree){msg("수집 동의에 체크해주세요.",true);$("agree").focus();return}
+  $("btn").disabled=true;msg("보내는 중…");
+  const t=setTimeout(()=>{if($("btn").disabled){msg("연결이 늦어지고 있어요. 잠시 뒤 다시 눌러주세요.",true);$("btn").disabled=false}},10000);
+  try{
+    await Promise.race([ready,new Promise(r=>setTimeout(r,4000))]);
+    if(mode==="claude"){
+      const ref=db.doc("applications/"+uid);
+      const old=await ref.get();
+      v.createdAt=old.exists&&old.data().createdAt?old.data().createdAt:new Date().toISOString();
+      v.updatedAt=new Date().toISOString();v.uid=uid;
+      await ref.set(v);
+    }else if(mode==="sheet"){
+      await api("submit",{key:myKey,data:v});
+      const prev=LS.get("hm_last");v.createdAt=prev&&prev.createdAt||new Date().toISOString();v.updatedAt=new Date().toISOString();LS.set("hm_last",v);
+    }else throw new Error("nodb");
+    LS.del("hm_draft");
+    clearTimeout(t);$("btn").disabled=false;msg("");showDone(v.name);
+    $("apply").scrollIntoView({block:"start"});
+  }catch(err){
+    clearTimeout(t);$("btn").disabled=false;
+    saveDraft();msg(err&&err.message==="nodb"?"신청서를 저장할 곳이 연결되지 않았어요. 작성한 내용은 이 기기에 임시로 남겨 두었어요.":"저장하지 못했어요. 작성한 내용은 남겨 두었으니 잠시 뒤 다시 눌러주세요.",true);
+  }
+});
+
+// 버튼 글자 롤링
+document.querySelectorAll(".btn").forEach(b=>{const n=[...b.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(!n)return;const t=n.textContent.trim();const w=document.createElement("span");w.className="lbl";w.innerHTML=`<span>${esc(t)}</span><span aria-hidden="true">${esc(t)}</span>`;b.replaceChild(w,n);if(/\s$/.test(n.textContent))b.insertBefore(document.createTextNode(" "),w.nextSibling)});
+
+// 카드 스포트라이트
+document.querySelectorAll(".sc,.panel,#f,.done,.core,.st,.it,.pcard").forEach(el=>{el.classList.add("spot");el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")});el.addEventListener("pointerleave",()=>el.style.setProperty("--my","-400px"))});
+// 히어로 빛 따라오기
+const hero=$("top");let raf=0;hero.addEventListener("pointermove",e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect();hero.style.setProperty("--gx",((e.clientX-r.left)/r.width*100)+"%");hero.style.setProperty("--gy",((e.clientY-r.top)/r.height*100)+"%")})});
+
+// ===== 빌드 이펙트: 커서들이 섹션을 하나씩 '만드는' 연출 =====
+const ROOT=document.documentElement;
+let stopBuild=()=>{};
+(function(){
+  if(!ROOT.classList.contains("build"))return;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const CREW=[["기획","#f5c84b"],["디자인","#ff5fa2"],["원고","#4f8cff"],["방청객","#3ecf72"],["강연자","#ff5a1f"]];
+  const PLAN=[
+    ["#top",[[".nav .menu","box"],[".nav .right","box"],[".badge","box"],["h1","type"],[".herorow .lead","type"],[".ctas","box"],[".canvas","box"]]],
+    ["#about",[["#about .tag","type"],["#about .h2","type"],["#about .items","box"],["#about .quote","type"],["#about .pcard","box"]]],
+    ["#questions",[["#questions .tag","type"],["#questions .h2","type"],["#questions .lead","type"],["#questions .steps","box"]]],
+    ["#info",[["#info .tag","type"],["#info .h2","type"],["#info .lead","type"],["#info .l .btn","box"],["#info .stats","box"]]],
+    ["#apply",[["#apply .tag","type"],["#apply .h2","type"],["#apply .lead","type"],["#apply .note","box"],["#f","box"]]],
+    ["#faq",[["#faq .tag","type"],["#faq .h2","type"],["#faq .l .btn","box"],["#faq .faqg>div:last-child","box"]]],
+    ["footer",[["footer .h2","type"],["footer .lead","type"],["footer .fg .btn","box"],["footer .fc","box"]]]
+  ];
+  const layer=$("blayer");
+  const texts=new Map();let skip=false,io=null;
+  const plans=PLAN.map(([sel,items])=>({el:document.querySelector(sel),done:false,items:items.map(([q,m])=>[document.querySelector(q),m]).filter(x=>x[0])})).filter(p=>p.el);
+  // 준비: 상자는 숨기고 글은 비운다
+  plans.forEach(p=>p.items.forEach(([el,m])=>{
+    if(m==="box"){el.classList.add("bt");return}
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=w.nextNode())if(n.textContent.trim())nodes.push(n);
+    texts.set(el,{nodes,full:nodes.map(x=>x.textContent)});el.style.minHeight=el.offsetHeight+"px";nodes.forEach(x=>x.textContent="");
+  }));
+  const ARROW='<svg viewBox="0 0 16 16"><path d="M1 1l13 5.5-5.6 1.7L6.6 14z" fill="currentColor" stroke="#111" stroke-width="1"/></svg>';
+  const curs=CREW.map(([name,c],i)=>{const d=document.createElement("div");d.className="cur";d.style.setProperty("--c",c);d.style.color=c;d.innerHTML=ARROW+'<span class="ib"></span><b></b>';d.querySelector("b").textContent=name;layer.appendChild(d);const x=innerWidth*(.15+.17*i),y=scrollY+innerHeight*(.25+.12*(i%3));d.style.transform=`translate(${x}px,${y}px)`;return d});
+  const move=(c,x,y)=>c.style.transform=`translate(${x}px,${y}px)`;
+  const page=r=>({x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height});
+  function restore(el){const t=texts.get(el);if(!t)return;t.nodes.forEach((n,i)=>n.textContent=t.full[i]);el.style.minHeight="";texts.delete(el)}
+  async function doBox(c,el){
+    const r=page(el.getBoundingClientRect());if(!r.w||!r.h){el.classList.add("built");return}
+    c.classList.remove("t");move(c,r.x,r.y);await sleep(520);if(skip)return;
+    const color=c.style.getPropertyValue("--c");const b=document.createElement("div");b.className="selb";b.style.setProperty("--c",color);b.style.left=r.x+"px";b.style.top=r.y+"px";b.innerHTML="<i></i><i></i><i></i><i></i><em></em>";b.querySelector("em").textContent=`${Math.round(r.w)} × ${Math.round(r.h)}`;layer.appendChild(b);
+    b.offsetWidth;b.style.width=r.w+"px";b.style.height=Math.min(r.h,innerHeight*1.2)+"px";b.classList.add("go");move(c,r.x+r.w,r.y+Math.min(r.h,innerHeight*1.2));
+    await sleep(480);el.classList.add("built");await sleep(260);b.classList.add("out");setTimeout(()=>b.remove(),400);
+  }
+  async function doType(c,el){
+    const t=texts.get(el);if(!t)return;c.classList.add("t");
+    const r0=page(el.getBoundingClientRect());move(c,r0.x-2,r0.y+2);await sleep(480);
+    const total=t.full.join("").length,per=Math.max(1,Math.ceil(total/40));
+    for(let i=0;i<t.nodes.length;i++){const full=t.full[i];for(let j=0;j<=full.length;j+=per){if(skip||!texts.has(el))return;t.nodes[i].textContent=full.slice(0,j);
+      try{const rg=document.createRange();rg.setStart(t.nodes[i],t.nodes[i].textContent.length);const rr=rg.getClientRects()[0]||t.nodes[i].parentNode.getBoundingClientRect();move(c,rr.left+scrollX,rr.top+scrollY+2)}catch(e){}
+      await sleep(16)}t.nodes[i].textContent=full}
+    restore(el);
+  }
+  async function build(p){
+    const lanes=curs.map(()=>[]);p.items.forEach((it,i)=>lanes[i%lanes.length].push(it));
+    await Promise.all(lanes.map(async(l,i)=>{await sleep(i*150);for(const [el,m] of l){if(skip)return;await (m==="box"?doBox(curs[i],el):doType(curs[i],el))}}));
+    p.done=true;
+  }
+  const queue=[];let running=false;
+  async function pump(){if(running)return;running=true;while(queue.length&&!skip){await build(queue.shift())}running=false;if(plans.every(p=>p.done))finish()}
+  function finish(){skip=true;io&&io.disconnect();document.querySelectorAll(".bt").forEach(e=>e.classList.add("built"));[...texts.keys()].forEach(restore);curs.forEach(c=>c.style.opacity=0);setTimeout(()=>{layer.innerHTML=""},450);ROOT.classList.remove("build")}
+  stopBuild=finish;
+  try{
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const p=plans.find(x=>x.el===e.target);if(p&&!p.done&&!queue.includes(p)){queue.push(p);io.unobserve(e.target);pump()}}),{rootMargin:"0px 0px -22% 0px"});
+    plans.forEach(p=>io.observe(p.el));
+  }catch(e){finish()}
+  setTimeout(()=>{if(!skip&&!running&&!queue.length&&plans.every(p=>p.done))finish()},100);
+})();
+
+// ===== 운영자 로그인 + 운영자 화면 =====
+const OP=$("op"),LG=$("login");
+const setHash=h=>{try{history.replaceState(null,"",location.pathname+location.search+h)}catch(e){location.hash=h}};
+let rows=[],unsub=null,inOp=false,lastFocus=null;
+const fmt=iso=>{const d=new Date(iso);if(isNaN(d))return"";return `${d.getMonth()+1}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const lgMsg=(t,err)=>{$("lgMsg").textContent=t;$("lgMsg").className="lgmsg"+(err?" err":"")};
+let lgMode="login",fails=0;
+function setMode(mode){lgMode=mode;const setup=mode!=="login";$("lgPw2W").hidden=!setup;$("lgPw").autocomplete=setup?"new-password":"current-password";
+  $("lgT").textContent=mode==="setup"?"아이디·비밀번호 만들기":mode==="change"?"비밀번호 바꾸기":"로그인";
+  $("lgB").textContent=setup?"Setup":"Sign in";
+  $("lgP").textContent=mode==="setup"?"처음이라 아직 아이디와 비밀번호가 없어요. 운영자가 쓸 아이디와 비밀번호(8자 이상)를 정해주세요.":mode==="change"?"새 아이디와 비밀번호(8자 이상)를 정해주세요. 다음 로그인부터 적용돼요.":"아이디와 비밀번호를 입력하면 신청서를 모아 보는 화면으로 이동해요.";
+  $("lgGo").querySelectorAll(".lbl span").forEach(x=>x.textContent=setup?"저장하기":"로그인")}
+const MODE=()=>mode;let opCred=null,poll=null;
+async function openLogin(m){const mode=m;lastFocus=document.activeElement;LG.hidden=false;lgMsg("");$("lgF").reset();setMode(mode||"login");$("lgId").focus();
+  $("opPw").hidden=false;
+  if(!mode){await Promise.race([ready,new Promise(r=>setTimeout(r,5000))]);
+    if(MODE()==="claude"&&db&&usr){try{if(await usr.canEdit()){const c=await db.doc("settings/login").get();if(!c.exists&&lgMode==="login")setMode("setup")}}catch(e){}}}}
+function closeLogin(){LG.hidden=true;if(location.hash==="#operator"&&!inOp)setHash("");lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("lgX").addEventListener("click",closeLogin);
+LG.addEventListener("click",e=>{if(e.target===LG)closeLogin()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("cfm").hidden)$("cfm").hidden=true;else if(!LG.hidden)closeLogin()}});
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function derive(pw,salt,iter){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return b64(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:iter},k,256))}
+$("lgF").addEventListener("submit",async e=>{
+  e.preventDefault();const id=$("lgId").value.trim(),pw=$("lgPw").value;
+  if(!id||!pw){lgMsg("아이디와 비밀번호를 입력해주세요.",true);return}
+  $("lgGo").disabled=true;lgMsg(lgMode==="login"?"확인 중…":"저장 중…");
+  try{
+    await Promise.race([ready,new Promise(r=>setTimeout(r,6000))]);
+    if(MODE()==="sheet"){
+      if(fails>=3)await new Promise(r=>setTimeout(r,Math.min(8000,1000*fails)));
+      try{const j=await api("list",{id,pw});fails=0;opCred={id,pw};rows=normRows(j.rows);lgMsg("");$("lgF").reset();LG.hidden=true;enterOp()}
+      catch(err){fails++;lgMsg(err.code==="auth"?"아이디 또는 비밀번호가 맞지 않아요.":"서버에 연결하지 못했어요. 잠시 뒤 다시 시도해주세요.",true);$("lgPw").value="";$("lgPw").focus()}
+      return}
+    if(!db||!usr){lgMsg("로그인할 수 있는 저장소가 연결되지 않았어요.",true);return}
+    if(!(window.crypto&&crypto.subtle))throw new Error("crypto");
+    if(lgMode!=="login"){
+      if(pw.length<8){lgMsg("비밀번호는 8자 이상으로 정해주세요.",true);return}
+      if(pw!==$("lgPw2").value){lgMsg("비밀번호 확인이 맞지 않아요.",true);$("lgPw2").focus();return}
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iter=210000;
+      await db.doc("settings/login").set({id,salt:b64(salt),iter,hash:await derive(pw,salt,iter),updatedAt:new Date().toISOString()});
+      const was=lgMode;lgMsg("저장했어요.");$("lgF").reset();setTimeout(()=>{LG.hidden=true;if(was==="setup")enterOp()},500);return}
+    if(fails>=3)await new Promise(r=>setTimeout(r,Math.min(8000,1000*fails)));
+    let c=null;try{c=await db.doc("settings/login").get()}catch(err){}
+    let ok=false;
+    if(c&&c.exists){const d=c.data();ok=d.id===id&&await derive(pw,unb64(d.salt),d.iter||210000)===d.hash}
+    if(ok){fails=0;lgMsg("");$("lgF").reset();LG.hidden=true;enterOp()}
+    else{fails++;lgMsg(c&&!c.exists?"아직 아이디가 만들어지지 않았어요. 페이지 주인이 먼저 로그인해서 만들어야 해요.":"아이디 또는 비밀번호가 맞지 않아요.",true);$("lgPw").value="";$("lgPw").focus()}
+  }catch(err){lgMsg(lgMode==="login"?"로그인하지 못했어요. 잠시 뒤 다시 시도해주세요.":"저장하지 못했어요. 페이지 주인 계정에서만 바꿀 수 있어요.",true)}
+  finally{$("lgGo").disabled=false}
+});
+$("opPw").addEventListener("click",()=>openLogin("change"));
+function enterOp(){
+  inOp=true;stopBuild();document.body.classList.add("opmode");OP.hidden=false;scrollTo(0,0);
+  if(location.hash!=="#operator")setHash("#operator");
+  $("opPw").hidden=MODE()!=="claude";
+  if(MODE()==="sheet"){$("opLive").textContent="20초마다 새로고침";if(!poll)poll=setInterval(refreshSheet,20000);render();return}
+  if(!unsub){
+    $("opLive").textContent="연결 중…";
+    try{unsub=db.collection("applications").onSnapshot(qs=>{rows=qs.docs.map(d=>({_id:d.id||(d.data()||{}).uid,...d.data()})).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));$("opLive").textContent="실시간 연결됨";render()},()=>{$("opLive").textContent="연결 끊김"})}catch(e){$("opLive").textContent="연결 끊김"}
+  }
+  render();
+}
+function exitOp(){inOp=false;opCred=null;if(poll){clearInterval(poll);poll=null}document.body.classList.remove("opmode");OP.hidden=true;if(unsub){try{unsub()}catch(e){}unsub=null}if(location.hash==="#operator")setHash("");scrollTo(0,0)}
+$("opOut").addEventListener("click",exitOp);
+function route(){if(location.hash==="#operator"){if(inOp)return;openLogin()}else if(inOp)exitOp()}
+addEventListener("hashchange",route);if(location.hash==="#operator")setHash("");
+
+const normRows=list=>(list||[]).map(r=>({...r,_id:r.key})).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+async function refreshSheet(){if(!opCred)return;try{const j=await api("list",opCred);rows=normRows(j.rows);$("opLive").textContent="20초마다 새로고침";render()}catch(e){$("opLive").textContent="연결 끊김"}}
+// 필터
+const AGES=["10대 이하","20대","30대","40대","50대","60대 이상"];
+const ageB=r=>{const a=String(r.age||"");if(/^\d+$/.test(a)){const n=+a;return n<20?"10대 이하":n>=60?"60대 이상":Math.floor(n/10)*10+"대"}if(a==="10대")return"10대 이하";return AGES.includes(a)?a:"미입력"};
+const ageT=r=>/^\d+$/.test(String(r.age||""))?r.age+"세":(r.age||"");
+const _AGES_OLD=[],READS=["다 읽었어요","읽는 중이에요","아직 안 읽었어요"];
+$("fw").innerHTML='<option value="">모든 고민</option>'+WORRIES.concat(ETC).map(w=>`<option>${esc(w)}</option>`).join("");
+["q","fw","fs"].forEach(id=>$(id).addEventListener("input",renderList));
+const bars=(list,count)=>{const mx=Math.max(1,...list.map(count));return list.map(k=>{const n=count(k);return `<div class="bar"><span>${esc(k)}</span><i class="${n?"":"z"}" style="width:${n/mx*100}%"></i><b>${n}</b></div>`}).join("")};
+const worryText=r=>(r.worries||[]).filter(x=>x!==ETC).concat(r.worryEtc?["기타: "+r.worryEtc]:[]);
+function render(){
+  if(!inOp)return;
+  const n=rows.length;$("opTotal").textContent=n;$("kTotal").textContent=n;
+  $("kShare").textContent=rows.filter(r=>r.share).length;$("kRead").textContent=rows.filter(r=>r.read==="다 읽었어요").length;$("kEtc").textContent=rows.filter(r=>r.worryEtc).length;
+  const has=(k,key)=>r=>(r[key]||[]).includes(k);
+  $("sw").innerHTML=bars([...WORRIES,ETC].sort((a,b)=>rows.filter(has(b,"worries")).length-rows.filter(has(a,"worries")).length),k=>rows.filter(has(k,"worries")).length);
+  $("si").innerHTML=bars(INTERESTS,k=>rows.filter(has(k,"interests")).length);
+  $("sa").innerHTML=bars(AGES.concat("미입력"),k=>rows.filter(r=>ageB(r)===k).length);
+  $("sr").innerHTML=bars(READS.concat("선택 안 함"),k=>rows.filter(r=>(r.read||"선택 안 함")===k).length);
+  $("etcs").innerHTML=rows.filter(r=>r.worryEtc).map(r=>`<span>${esc(r.worryEtc)}</span>`).join("");
+  const sh=rows.filter(r=>r.share&&(r.fake||r.worryEtc||r.question));
+  $("shareList").innerHTML=sh.length?sh.map(r=>`<div><small>${esc(worryText(r).join(" · "))}</small>${esc(r.fake||"")}${r.question?(r.fake?"\n":"")+"Q. "+esc(r.question):""}${!r.fake&&!r.question&&r.worryEtc?esc(r.worryEtc):""}</div>`).join(""):`<p class="empty">익명 소개에 동의한 이야기가 아직 없어요.</p>`;
+  $("opUpd").textContent=n?`마지막 신청 ${fmt(rows[0].updatedAt)} · 새 신청서는 바로 반영돼요.`:"아직 들어온 신청서가 없어요. 들어오면 바로 반영돼요.";
+  renderList();
+}
+function filtered(){
+  const q=$("q").value.trim().toLowerCase(),w=$("fw").value,s=$("fs").checked;
+  return rows.filter(r=>(!w||(r.worries||[]).includes(w))&&(!s||r.share)&&(!q||[r.name,r.contact,r.fake,r.question,r.worryEtc,...(r.worries||[]),...(r.interests||[])].join(" ").toLowerCase().includes(q)));
+}
+function renderList(){
+  if(!inOp)return;const list=filtered();
+  $("cnt").textContent=`${list.length}건 표시 / 전체 ${rows.length}건`;
+  $("cards").innerHTML=list.length?list.map((r,i)=>`<details class="app"><summary><h4>${esc(r.name||"이름 없음")}<small>${esc(fmt(r.updatedAt))}${r.createdAt&&r.createdAt!==r.updatedAt?" · 수정됨":""}</small></h4><div class="tg">${r.share?'<span class="s">익명 소개 OK</span>':""}${(r.worries||[]).filter(x=>x!==ETC).map(x=>`<span>${esc(x)}</span>`).join("")}${r.worryEtc?`<span class="e">기타: ${esc(r.worryEtc)}</span>`:""}</div><i>+</i></summary><div class="body"><dl>
+    <dt>연락처</dt><dd>${esc(r.contact||"—")}</dd><dt>나이</dt><dd>${esc(ageT(r)||"—")}</dd><dt>『혼모노』</dt><dd>${esc(r.read||"—")}</dd>
+    <dt>듣고 싶은 이야기</dt><dd>${esc((r.interests||[]).join(", ")||"—")}</dd><dt>가짜 나</dt><dd>${esc(r.fake||"—")}</dd><dt>질문</dt><dd>${esc(r.question||"—")}</dd>
+    <dt>익명 소개</dt><dd>${r.share?"동의":"동의 안 함"}</dd><dt>처음 보낸 시각</dt><dd>${esc(fmt(r.createdAt)||"—")}</dd></dl>
+    <button type="button" class="del" data-i="${i}">이 신청서 지우기</button></div></details>`).join(""):`<p class="empty">${rows.length?"조건에 맞는 신청서가 없어요.":"아직 들어온 신청서가 없어요."}</p>`;
+  $("cards").querySelectorAll(".del").forEach(b=>b.addEventListener("click",()=>askDel(list[+b.dataset.i])));
+}
+let delTarget=null;
+function askDel(r){delTarget=r;$("cfP").textContent=`‘${r.name||"이름 없음"}’님의 신청서를 지워요. 지운 신청서는 되돌릴 수 없어요.`;$("cfm").hidden=false;$("cfN").focus()}
+$("cfN").addEventListener("click",()=>{$("cfm").hidden=true});
+$("cfY").addEventListener("click",async()=>{const r=delTarget;$("cfm").hidden=true;if(!r||!r._id)return;try{if(MODE()==="sheet"){await api("delete",{...opCred,key:r._id});await refreshSheet()}else await db.doc("applications/"+r._id).delete()}catch(e){$("opUpd").textContent="지우지 못했어요. 권한을 확인해주세요."}});
+async function copyText(txt,btn){try{await navigator.clipboard.writeText(txt);const l=btn.querySelector(".lbl span")||btn;const o=l.textContent;l.textContent="복사했어요";setTimeout(()=>l.textContent=o,1400)}catch(e){$("csvBox").hidden=false;$("csvBox").value=txt;$("csvBox").focus();$("csvBox").select()}}
+$("cpShare").addEventListener("click",e=>copyText(rows.filter(r=>r.share&&(r.fake||r.question||r.worryEtc)).map(r=>`[${worryText(r).join(", ")}]\n${r.fake||""}${r.question?"\nQ. "+r.question:""}`).join("\n\n")||"(익명 소개 동의 이야기 없음)",e.currentTarget));
+$("cpCsv").addEventListener("click",e=>{const H=["이름","연락처","나이","혼모노 읽음","고민","기타 고민","듣고 싶은 이야기","가짜 나","질문","익명 소개","보낸 시각"];const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const csv=[H.map(q).join(",")].concat(filtered().map(r=>[r.name,r.contact,r.age||"",r.read,(r.worries||[]).filter(x=>x!==ETC).join(" / "),r.worryEtc,(r.interests||[]).join(" / "),r.fake,r.question,r.share?"동의":"",fmt(r.updatedAt)].map(q).join(","))).join("\n");copyText(csv,e.currentTarget)});
+}
+</script>
+</body>
+</html>
