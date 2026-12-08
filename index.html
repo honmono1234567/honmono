@@ -608,7 +608,7 @@ const setPicked=(n,vals)=>document.querySelectorAll(`input[name=${n}]`).forEach(
 
 // ===== 저장소 설정 =====
 // GitHub Pages 등 다른 곳에 올릴 때: 구글 시트 Apps Script 웹 앱 주소를 아래에 넣으세요.
-const CONFIG={SHEET_API:"https://script.google.com/macros/s/AKfycbyl9SZHD_apcJkOUXX8_0djXUYAQMGcA60UG11rsNFfKASVc1udMhuau1-6WfE6VaTj/exec"};
+const CONFIG={SHEET_API:"https://script.google.com/macros/s/AKfycbwTUfDj45rvTiXANjNdlzLAshCLQ1LuKixepAZPEErwMtHJ2uHXc1bDwBNEVn13ykxT/exec"};
 const API=(CONFIG.SHEET_API||"").trim();
 let db=null,uid=null,usr=null,mode="none"; // "claude" | "sheet" | "none"
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
