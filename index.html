@@ -279,16 +279,16 @@ form{display:grid;gap:26px}
 .lab{font:600 16px/1.4 "Pretendard Variable",Pretendard,sans-serif}
 .lab .req{color:var(--acc);margin-left:3px}
 .hint{color:var(--dim);font-size:11.5px;margin:-4px 0 2px}
-input[type=text],select,textarea{width:100%;font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:48px;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+input[type=text],input[type=tel],select,textarea{width:100%;font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:48px;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
 input::placeholder,textarea::placeholder{color:#5d5c5a}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(-45deg,transparent 50%,var(--mute) 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 select option{background:#151517;color:#f1efe9}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
 textarea{min-height:120px;resize:vertical}
 .agebox{position:relative}.agebox input{padding-right:40px}.agebox span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
-input[type=number]{width:100%;font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:48px;-moz-appearance:textfield}
+input[type=number],input[type=date]{width:100%;font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:48px;-moz-appearance:textfield}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-input[type=number]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
+input[type=number]:focus,input[type=date]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 label.chip{position:relative;cursor:pointer}
 label.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -329,10 +329,10 @@ label.chip.etc span{border-style:dashed}
       <form id="f" novalidate>
         <div class="two">
           <div class="fl"><label class="lab" for="name">이름<span class="req">*</span></label><input id="name" type="text" maxlength="30" autocomplete="name" placeholder="이름을 적어주세요" required></div>
-          <div class="fl"><label class="lab" for="contact">연락처<span class="req">*</span></label><input id="contact" type="text" maxlength="60" autocomplete="tel" inputmode="tel" placeholder="전화번호나 이메일" required></div>
+          <div class="fl"><label class="lab" for="contact">연락처<span class="req">*</span></label><input id="contact" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="전화번호" required></div>
         </div>
         <div class="two">
-          <div class="fl"><label class="lab" for="age">나이</label><div class="agebox"><input id="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="예: 27"><span>세</span></div></div>
+          <div class="fl"><label class="lab" for="birth">생년월일</label><input id="birth" type="date" min="1900-01-01" max="2026-12-31" autocomplete="bday" aria-describedby="birthHint"><span class="hint mono" id="birthHint" style="margin:0">예: 1998.03.14</span></div>
           <div class="fl"><label class="lab" for="read">『혼모노』를 읽어보셨나요?</label><select id="read"><option value="">선택 안 함</option><option>다 읽었어요</option><option>읽는 중이에요</option><option>아직 안 읽었어요</option></select></div>
         </div>
         <div class="fl" role="group" aria-labelledby="lw">
@@ -611,23 +611,23 @@ const ready=(async()=>{
   if(API){mode="sheet";const last=LS.get("hm_last");if(last){fill(last);showDone(last.name)}}
 })();
 // 작성 중인 내용 임시 저장 (새로고침해도 사라지지 않게)
-const DRAFT_IDS=["name","contact","age","read","fake","question","etc"];
+const DRAFT_IDS=["name","contact","birth","read","fake","question","etc"];
 const saveDraft=()=>{if($("f").style.display==="none")return;LS.set("hm_draft",{...Object.fromEntries(DRAFT_IDS.map(i=>[i,$(i).value])),worries:picked("w"),interests:picked("i"),share:$("share").checked,agree:$("agree").checked})};
 $("f").addEventListener("input",saveDraft);$("f").addEventListener("change",saveDraft);
 (()=>{const d=LS.get("hm_draft");if(!d)return;DRAFT_IDS.forEach(i=>{if(d[i]!=null)$(i).value=d[i]});setPicked("w",d.worries);setPicked("i",d.interests);$("share").checked=!!d.share;$("agree").checked=!!d.agree;syncEtc(false);document.querySelectorAll("textarea").forEach(t=>t.dispatchEvent(new Event("input")))})();
 
-function fill(v){$("name").value=v.name||"";$("contact").value=v.contact||"";$("age").value=/^\d+$/.test(String(v.age||""))?v.age:"";$("read").value=v.read||"";$("fake").value=v.fake||"";$("question").value=v.question||"";$("share").checked=!!v.share;$("agree").checked=!!v.agree;setPicked("w",v.worries);setPicked("i",v.interests);etcIn.value=v.worryEtc||"";syncEtc(false);document.querySelectorAll("textarea").forEach(t=>t.dispatchEvent(new Event("input")))}
+function fill(v){$("name").value=v.name||"";$("contact").value=v.contact||"";$("birth").value=/^\d{4}-\d{2}-\d{2}$/.test(String(v.birth||""))?v.birth:"";$("read").value=v.read||"";$("fake").value=v.fake||"";$("question").value=v.question||"";$("share").checked=!!v.share;$("agree").checked=!!v.agree;setPicked("w",v.worries);setPicked("i",v.interests);etcIn.value=v.worryEtc||"";syncEtc(false);document.querySelectorAll("textarea").forEach(t=>t.dispatchEvent(new Event("input")))}
 function showDone(n){$("doneName").textContent=n||"";$("f").style.display="none";$("done").style.display="block"}
 $("edit").addEventListener("click",()=>{$("done").style.display="none";$("f").style.display="grid";msg("");$("name").focus()});
 
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();
   const w=picked("w"),etcTxt=etcIn.value.trim();
-  const ageN=$("age").value.trim();
-  const v={name:$("name").value.trim(),contact:$("contact").value.trim(),age:ageN,read:$("read").value,worries:w,worryEtc:w.includes(ETC)?etcTxt:"",interests:picked("i"),fake:$("fake").value.trim(),question:$("question").value.trim(),share:$("share").checked,agree:$("agree").checked};
+  const bd=$("birth").value.trim(),todayS=(d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)(new Date());
+  const v={name:$("name").value.trim(),contact:$("contact").value.trim(),birth:bd,read:$("read").value,worries:w,worryEtc:w.includes(ETC)?etcTxt:"",interests:picked("i"),fake:$("fake").value.trim(),question:$("question").value.trim(),share:$("share").checked,agree:$("agree").checked};
   if(!v.name){msg("이름을 적어주세요.",true);$("name").focus();return}
   if(!v.contact){msg("연락처를 적어주세요.",true);$("contact").focus();return}
-  if(ageN&&!(/^\d+$/.test(ageN)&&+ageN>=1&&+ageN<=120)){msg("나이는 1~120 사이 숫자로 적어주세요.",true);$("age").focus();return}
+  if(bd&&!(/^\d{4}-\d{2}-\d{2}$/.test(bd)&&bd>="1900-01-01"&&bd<=todayS)){msg("생년월일을 다시 확인해주세요.",true);$("birth").focus();return}
   if(!w.length){msg("고민을 하나 이상 고르거나 ‘기타’에 적어주세요.",true);$("w0").focus();return}
   if(w.includes(ETC)&&!etcTxt){msg("‘기타’ 고민을 직접 적어주세요.",true);etcIn.focus();return}
   if(!v.agree){msg("수집 동의에 체크해주세요.",true);$("agree").focus();return}
@@ -797,8 +797,10 @@ const normRows=list=>(list||[]).map(r=>({...r,_id:r.key})).sort((a,b)=>String(b.
 async function refreshSheet(){if(!opCred)return;try{const j=await api("list",opCred);rows=normRows(j.rows);$("opLive").textContent="20초마다 새로고침";render()}catch(e){$("opLive").textContent="연결 끊김"}}
 // 필터
 const AGES=["10대 이하","20대","30대","40대","50대","60대 이상"];
-const ageB=r=>{const a=String(r.age||"");if(/^\d+$/.test(a)){const n=+a;return n<20?"10대 이하":n>=60?"60대 이상":Math.floor(n/10)*10+"대"}if(a==="10대")return"10대 이하";return AGES.includes(a)?a:"미입력"};
-const ageT=r=>/^\d+$/.test(String(r.age||""))?r.age+"세":(r.age||"");
+const EV_DAY=[2026,12,10];
+const ageOf=b=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b||""));if(!m)return null;let n=EV_DAY[0]-+m[1];if(EV_DAY[1]<+m[2]||(EV_DAY[1]==+m[2]&&EV_DAY[2]<+m[3]))n--;return n};
+const ageB=r=>{const ab=ageOf(r.birth);const a=ab!=null?String(ab):String(r.age||"");if(/^\d+$/.test(a)){const n=+a;return n<20?"10대 이하":n>=60?"60대 이상":Math.floor(n/10)*10+"대"}if(a==="10대")return"10대 이하";return AGES.includes(a)?a:"미입력"};
+const ageT=r=>{const ab=ageOf(r.birth);if(ab!=null)return r.birth.replace(/-/g,".")+` (만 ${ab}세)`;return /^\d+$/.test(String(r.age||""))?r.age+"세":(r.age||"")};
 const _AGES_OLD=[],READS=["다 읽었어요","읽는 중이에요","아직 안 읽었어요"];
 $("fw").innerHTML='<option value="">모든 고민</option>'+WORRIES.concat(ETC).map(w=>`<option>${esc(w)}</option>`).join("");
 ["q","fw","fs"].forEach(id=>$(id).addEventListener("input",renderList));
@@ -827,7 +829,7 @@ function renderList(){
   if(!inOp)return;const list=filtered();
   $("cnt").textContent=`${list.length}건 표시 / 전체 ${rows.length}건`;
   $("cards").innerHTML=list.length?list.map((r,i)=>`<details class="app"><summary><h4>${esc(r.name||"이름 없음")}<small>${esc(fmt(r.updatedAt))}${r.createdAt&&r.createdAt!==r.updatedAt?" · 수정됨":""}</small></h4><div class="tg">${r.share?'<span class="s">익명 소개 OK</span>':""}${(r.worries||[]).filter(x=>x!==ETC).map(x=>`<span>${esc(x)}</span>`).join("")}${r.worryEtc?`<span class="e">기타: ${esc(r.worryEtc)}</span>`:""}</div><i>+</i></summary><div class="body"><dl>
-    <dt>연락처</dt><dd>${esc(r.contact||"—")}</dd><dt>나이</dt><dd>${esc(ageT(r)||"—")}</dd><dt>『혼모노』</dt><dd>${esc(r.read||"—")}</dd>
+    <dt>연락처</dt><dd>${esc(r.contact||"—")}</dd><dt>생년월일</dt><dd>${esc(ageT(r)||"—")}</dd><dt>『혼모노』</dt><dd>${esc(r.read||"—")}</dd>
     <dt>듣고 싶은 이야기</dt><dd>${esc((r.interests||[]).join(", ")||"—")}</dd><dt>가짜 나</dt><dd>${esc(r.fake||"—")}</dd><dt>질문</dt><dd>${esc(r.question||"—")}</dd>
     <dt>익명 소개</dt><dd>${r.share?"동의":"동의 안 함"}</dd><dt>처음 보낸 시각</dt><dd>${esc(fmt(r.createdAt)||"—")}</dd></dl>
     <button type="button" class="del" data-i="${i}">이 신청서 지우기</button></div></details>`).join(""):`<p class="empty">${rows.length?"조건에 맞는 신청서가 없어요.":"아직 들어온 신청서가 없어요."}</p>`;
@@ -839,7 +841,7 @@ $("cfN").addEventListener("click",()=>{$("cfm").hidden=true});
 $("cfY").addEventListener("click",async()=>{const r=delTarget;$("cfm").hidden=true;if(!r||!r._id)return;try{if(MODE()==="sheet"){await api("delete",{...opCred,key:r._id});await refreshSheet()}else await db.doc("applications/"+r._id).delete()}catch(e){$("opUpd").textContent="지우지 못했어요. 권한을 확인해주세요."}});
 async function copyText(txt,btn){try{await navigator.clipboard.writeText(txt);const l=btn.querySelector(".lbl span")||btn;const o=l.textContent;l.textContent="복사했어요";setTimeout(()=>l.textContent=o,1400)}catch(e){$("csvBox").hidden=false;$("csvBox").value=txt;$("csvBox").focus();$("csvBox").select()}}
 $("cpShare").addEventListener("click",e=>copyText(rows.filter(r=>r.share&&(r.fake||r.question||r.worryEtc)).map(r=>`[${worryText(r).join(", ")}]\n${r.fake||""}${r.question?"\nQ. "+r.question:""}`).join("\n\n")||"(익명 소개 동의 이야기 없음)",e.currentTarget));
-$("cpCsv").addEventListener("click",e=>{const H=["이름","연락처","나이","혼모노 읽음","고민","기타 고민","듣고 싶은 이야기","가짜 나","질문","익명 소개","보낸 시각"];const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const csv=[H.map(q).join(",")].concat(filtered().map(r=>[r.name,r.contact,r.age||"",r.read,(r.worries||[]).filter(x=>x!==ETC).join(" / "),r.worryEtc,(r.interests||[]).join(" / "),r.fake,r.question,r.share?"동의":"",fmt(r.updatedAt)].map(q).join(","))).join("\n");copyText(csv,e.currentTarget)});
+$("cpCsv").addEventListener("click",e=>{const H=["이름","연락처","생년월일","혼모노 읽음","고민","기타 고민","듣고 싶은 이야기","가짜 나","질문","익명 소개","보낸 시각"];const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const csv=[H.map(q).join(",")].concat(filtered().map(r=>[r.name,r.contact,r.birth||r.age||"",r.read,(r.worries||[]).filter(x=>x!==ETC).join(" / "),r.worryEtc,(r.interests||[]).join(" / "),r.fake,r.question,r.share?"동의":"",fmt(r.updatedAt)].map(q).join(","))).join("\n");copyText(csv,e.currentTarget)});
 }
 </script>
 </body>
