@@ -453,6 +453,21 @@ body.opmode>*:not(.op):not(.modal):not(script):not(style){display:none!important
 .app .del{justify-self:start;background:none;border:1px solid var(--line2);color:var(--mute);border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;font:inherit;font-size:14px}
 .app .del:hover{border-color:var(--acc);color:var(--acc)}
 .empty{border:1px dashed var(--line2);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 12px}
+.vbar .cnt{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;padding:3px;background:var(--bg2)}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:7px;background:none;color:var(--mute);font:500 14px/1 "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.app .sec2{font:500 11px/1 "JetBrains Mono","Nanum Gothic Coding",monospace;color:var(--acc);letter-spacing:.04em;margin:16px 0 0;text-transform:uppercase}
+.app dd.long{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.65}
+.cards[hidden],.tblwrap[hidden]{display:none!important}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tbl{border-collapse:collapse;width:max-content;min-width:100%;font-size:14px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{position:sticky;top:0;background:var(--card2);color:var(--mute);font:500 12px/1.3 "JetBrains Mono","Nanum Gothic Coding",monospace;white-space:nowrap}
+.tbl td{max-width:280px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tbl td.nw{white-space:nowrap}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
 .csvbox{width:100%;min-height:140px;margin-top:12px;font:12px/1.5 "JetBrains Mono",monospace}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.opgrid{grid-template-columns:1fr}}
 @media(max-width:620px){#opPw{display:none}.tools{grid-template-columns:1fr}.app summary{grid-template-columns:minmax(0,1fr) auto}.app .tg{grid-column:1/-1;grid-row:2}.app dl{grid-template-columns:1fr;gap:2px}.app dd{margin-bottom:8px}.opr .live{display:none}}
@@ -534,8 +549,10 @@ footer{border-top:1px solid var(--line);padding-top:clamp(70px,9vw,120px);overfl
         <select id="fw" aria-label="고민으로 거르기"><option value="">모든 고민</option></select>
         <label class="check"><input type="checkbox" id="fs"> 익명 소개 동의만</label>
       </div>
-      <p class="mono cnt" id="cnt"></p>
+      <div class="vbar"><p class="mono cnt" id="cnt"></p>
+        <div class="seg" role="group" aria-label="보기 방식"><button type="button" id="vCard" aria-pressed="true">카드로 보기</button><button type="button" id="vTable" aria-pressed="false">표로 보기</button></div></div>
       <div class="cards" id="cards"></div>
+      <div class="tblwrap" id="tblwrap" hidden><table class="tbl" id="tbl"></table></div>
       <textarea id="csvBox" class="csvbox" readonly hidden aria-label="복사용 표"></textarea>
     </section>
   </main>
@@ -825,16 +842,29 @@ function filtered(){
   const q=$("q").value.trim().toLowerCase(),w=$("fw").value,s=$("fs").checked;
   return rows.filter(r=>(!w||(r.worries||[]).includes(w))&&(!s||r.share)&&(!q||[r.name,r.contact,r.fake,r.question,r.worryEtc,...(r.worries||[]),...(r.interests||[])].join(" ").toLowerCase().includes(q)));
 }
+let view="card",openAll=true;
 function renderList(){
   if(!inOp)return;const list=filtered();
   $("cnt").textContent=`${list.length}건 표시 / 전체 ${rows.length}건`;
-  $("cards").innerHTML=list.length?list.map((r,i)=>`<details class="app"><summary><h4>${esc(r.name||"이름 없음")}<small>${esc(fmt(r.updatedAt))}${r.createdAt&&r.createdAt!==r.updatedAt?" · 수정됨":""}</small></h4><div class="tg">${r.share?'<span class="s">익명 소개 OK</span>':""}${(r.worries||[]).filter(x=>x!==ETC).map(x=>`<span>${esc(x)}</span>`).join("")}${r.worryEtc?`<span class="e">기타: ${esc(r.worryEtc)}</span>`:""}</div><i>+</i></summary><div class="body"><dl>
-    <dt>연락처</dt><dd>${esc(r.contact||"—")}</dd><dt>생년월일</dt><dd>${esc(ageT(r)||"—")}</dd><dt>『혼모노』</dt><dd>${esc(r.read||"—")}</dd>
-    <dt>듣고 싶은 이야기</dt><dd>${esc((r.interests||[]).join(", ")||"—")}</dd><dt>가짜 나</dt><dd>${esc(r.fake||"—")}</dd><dt>질문</dt><dd>${esc(r.question||"—")}</dd>
-    <dt>익명 소개</dt><dd>${r.share?"동의":"동의 안 함"}</dd><dt>처음 보낸 시각</dt><dd>${esc(fmt(r.createdAt)||"—")}</dd></dl>
+  const D=v=>esc(v||"—"),L=a=>esc((a||[]).join(", ")||"—");
+  const wOnly=r=>(r.worries||[]).filter(x=>x!==ETC);
+  $("cards").innerHTML=list.length?list.map((r,i)=>`<details class="app" ${openAll?"open":""}><summary><h4>${esc(r.name||"이름 없음")}<small>${esc(fmt(r.updatedAt))}${r.createdAt&&r.createdAt!==r.updatedAt?" · 수정됨":""}</small></h4><div class="tg">${r.share?'<span class="s">익명 소개 OK</span>':""}${wOnly(r).map(x=>`<span>${esc(x)}</span>`).join("")}${r.worryEtc?`<span class="e">기타: ${esc(r.worryEtc)}</span>`:""}</div><i>+</i></summary><div class="body">
+    <p class="sec2">기본 정보</p><dl>
+    <dt>이름</dt><dd>${D(r.name)}</dd><dt>연락처</dt><dd>${D(r.contact)}</dd><dt>생년월일</dt><dd>${D(ageT(r))}</dd><dt>『혼모노』</dt><dd>${D(r.read)}</dd></dl>
+    <p class="sec2">고민과 관심사</p><dl>
+    <dt>요즘의 고민</dt><dd>${L(wOnly(r))}</dd><dt>기타 고민</dt><dd>${D(r.worryEtc)}</dd><dt>듣고 싶은 이야기</dt><dd>${L(r.interests)}</dd></dl>
+    <p class="sec2">직접 쓴 이야기</p><dl>
+    <dt>가짜 나</dt><dd class="long">${D(r.fake)}</dd><dt>강연자에게 질문</dt><dd class="long">${D(r.question)}</dd></dl>
+    <p class="sec2">동의 · 기록</p><dl>
+    <dt>익명 소개</dt><dd>${r.share?"동의":"동의 안 함"}</dd><dt>수집 동의</dt><dd>${r.agree===false?"—":"동의"}</dd><dt>처음 보낸 시각</dt><dd>${D(fmt(r.createdAt))}</dd><dt>마지막 수정</dt><dd>${D(fmt(r.updatedAt))}</dd></dl>
     <button type="button" class="del" data-i="${i}">이 신청서 지우기</button></div></details>`).join(""):`<p class="empty">${rows.length?"조건에 맞는 신청서가 없어요.":"아직 들어온 신청서가 없어요."}</p>`;
+  const TH=["이름","연락처","생년월일","『혼모노』","요즘의 고민","기타 고민","듣고 싶은 이야기","가짜 나","강연자에게 질문","익명 소개","보낸 시각"];
+  $("tbl").innerHTML=`<thead><tr>${TH.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${list.map(r=>`<tr><td class="nw">${D(r.name)}</td><td class="nw">${D(r.contact)}</td><td class="nw">${D(ageT(r))}</td><td class="nw">${D(r.read)}</td><td>${L(wOnly(r))}</td><td>${D(r.worryEtc)}</td><td>${L(r.interests)}</td><td>${D(r.fake)}</td><td>${D(r.question)}</td><td class="nw">${r.share?"동의":"—"}</td><td class="nw">${D(fmt(r.updatedAt))}</td></tr>`).join("")||`<tr><td colspan="11">신청서가 없어요.</td></tr>`}</tbody>`;
+  $("cards").hidden=view!=="card";$("tblwrap").hidden=view!=="table";
   $("cards").querySelectorAll(".del").forEach(b=>b.addEventListener("click",()=>askDel(list[+b.dataset.i])));
 }
+$("vCard").addEventListener("click",()=>{view="card";$("vCard").setAttribute("aria-pressed","true");$("vTable").setAttribute("aria-pressed","false");renderList()});
+$("vTable").addEventListener("click",()=>{view="table";$("vTable").setAttribute("aria-pressed","true");$("vCard").setAttribute("aria-pressed","false");renderList()});
 let delTarget=null;
 function askDel(r){delTarget=r;$("cfP").textContent=`‘${r.name||"이름 없음"}’님의 신청서를 지워요. 지운 신청서는 되돌릴 수 없어요.`;$("cfm").hidden=false;$("cfN").focus()}
 $("cfN").addEventListener("click",()=>{$("cfm").hidden=true});
