@@ -39,9 +39,8 @@ a{color:inherit}
 .tag b{color:var(--acc);font-weight:500}
 .head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 60px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 @media(max-width:820px){.head{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<script>try{var R=document.documentElement;R.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("build")}catch(e){}</script>
+<script>try{var R=document.documentElement;R.classList.add("js","build");if(matchMedia("(hover: none)").matches||("ontouchstart" in window&&!matchMedia("(hover: hover)").matches))R.classList.add("touch")}catch(e){}</script>
 </head>
 <body>
 <style>
@@ -64,6 +63,17 @@ a{color:inherit}
 .lbl{display:inline-grid;height:1.2em;line-height:1.2;overflow:hidden}
 .lbl>span{display:block;transition:transform .38s cubic-bezier(.3,.7,.2,1)}
 a:hover>.lbl>span,button:hover>.lbl>span{transform:translateY(-100%)}
+@property --mx{syntax:"<length-percentage>";inherits:false;initial-value:50%}
+@property --my{syntax:"<length-percentage>";inherits:false;initial-value:-400px}
+@property --gx{syntax:"<percentage>";inherits:true;initial-value:40%}
+@property --gy{syntax:"<percentage>";inherits:true;initial-value:30%}
+.touch .hero{animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{--gx:28%;--gy:22%}33%{--gx:72%;--gy:38%}66%{--gx:45%;--gy:70%}}
+.touch .spot.sweep{animation:sweep 2.2s cubic-bezier(.4,0,.2,1) both}
+@keyframes sweep{0%{--mx:-30%;--my:20%}100%{--mx:130%;--my:90%}}
+.touch .btn.rolled>.lbl>span{transform:translateY(-100%)}
+.touch .btn:active{transform:scale(.97)}
+.touch .btn.rolled i{transform:rotate(45deg)}
 .spot{background-image:radial-gradient(380px circle at var(--mx,50%) var(--my,-400px),rgba(255,90,31,.11),transparent 65%)!important}
 .spot:hover{border-color:#3b3b41!important}
 </style>
@@ -590,7 +600,7 @@ $("live").textContent=dd>0?`12.10 THU 19:00 · ${ddTxt}`:dd===0?"TODAY 19:00":"1
 // 흐름도 애니메이션
 const ins=[...document.querySelectorAll("[data-i]")],outs=[...document.querySelectorAll("[data-o]")],pills=[...$("pills").children];
 const STEPS=["→ 감춰둔 모습을 꺼내는 중","→ 애써온 이유를 들여다보는 중","→ 남이 정해준 답을 내려놓는 중","→ 나만의 답을 마주하는 중"];
-let k=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let k=0;const reduce=false;
 const tick=()=>{const s=k%8,a=s%4;ins.forEach((n,i)=>{n.classList.toggle("on",s<3&&i===s);n.classList.toggle("ok",s<4?i<s:true)});outs.forEach((n,i)=>{n.classList.toggle("on",s>=4&&s-4===i);n.classList.toggle("ok",s>=4&&i<s-4)});pills.forEach((p,i)=>p.classList.toggle("on",i===a));$("step").textContent=STEPS[a];k++};
 const EVENTS=["mask.found 인정받고_싶은_마음","mask.found 괜찮은_척","mask.found 남의_기대","self.reflect 감춘_것","answer.drop 남이_정한_답","self.meet 진짜_나","answer.found 나만의_답","session.loop 다시_처음부터"];
 const pad=n=>String(n).padStart(2,"0");
@@ -608,7 +618,7 @@ const setPicked=(n,vals)=>document.querySelectorAll(`input[name=${n}]`).forEach(
 
 // ===== 저장소 설정 =====
 // GitHub Pages 등 다른 곳에 올릴 때: 구글 시트 Apps Script 웹 앱 주소를 아래에 넣으세요.
-const CONFIG={SHEET_API:"https://script.google.com/macros/s/AKfycbwTUfDj45rvTiXANjNdlzLAshCLQ1LuKixepAZPEErwMtHJ2uHXc1bDwBNEVn13ykxT/exec"};
+const CONFIG={SHEET_API:"https://script.google.com/macros/s/AKfycbyl9SZHD_apcJkOUXX8_0djXUYAQMGcA60UG11rsNFfKASVc1udMhuau1-6WfE6VaTj/exec"};
 const API=(CONFIG.SHEET_API||"").trim();
 let db=null,uid=null,usr=null,mode="none"; // "claude" | "sheet" | "none"
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -679,6 +689,17 @@ document.querySelectorAll(".sc,.panel,#f,.done,.core,.st,.it,.pcard").forEach(el
 // 히어로 빛 따라오기
 const hero=$("top");let raf=0;hero.addEventListener("pointermove",e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect();hero.style.setProperty("--gx",((e.clientX-r.left)/r.width*100)+"%");hero.style.setProperty("--gy",((e.clientY-r.top)/r.height*100)+"%")})});
 
+// 터치 화면: 마우스 대신 탭·스크롤로 이펙트
+if(document.documentElement.classList.contains("touch")){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+    if(el.classList.contains("spot")){el.classList.remove("sweep");void el.offsetWidth;el.classList.add("sweep");setTimeout(()=>el.classList.remove("sweep"),2400)}
+    if(el.classList.contains("btn")){el.classList.add("rolled");setTimeout(()=>el.classList.remove("rolled"),900)}}),{threshold:.6});
+  document.querySelectorAll(".spot,.btn").forEach(el=>seen.observe(el));
+  document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn");if(b){b.classList.add("rolled");setTimeout(()=>b.classList.remove("rolled"),700)}
+    const c=e.target.closest&&e.target.closest(".spot");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
+  setInterval(()=>{document.querySelectorAll(".btn.o").forEach(b=>{const r=b.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){b.classList.add("rolled");setTimeout(()=>b.classList.remove("rolled"),900)}})},4000);
+}
+
 // ===== 빌드 이펙트: 커서들이 섹션을 하나씩 '만드는' 연출 =====
 const ROOT=document.documentElement;
 let stopBuild=()=>{};
@@ -709,25 +730,27 @@ let stopBuild=()=>{};
   const move=(c,x,y)=>c.style.transform=`translate(${x}px,${y}px)`;
   const page=r=>({x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height});
   function restore(el){const t=texts.get(el);if(!t)return;t.nodes.forEach((n,i)=>n.textContent=t.full[i]);el.style.minHeight="";texts.delete(el)}
-  async function doBox(c,el){
-    const r=page(el.getBoundingClientRect());if(!r.w||!r.h){el.classList.add("built");return}
-    c.classList.remove("t");move(c,r.x,r.y);await sleep(520);if(skip)return;
+  async function doBox(c,el,p){
+    const r=page(el.getBoundingClientRect());if(!r.w||!r.h||p.fast){el.classList.add("built");return}
+    c.classList.remove("t");move(c,r.x,r.y);await sleep(520);if(skip)return;if(p.fast){el.classList.add("built");return}
     const color=c.style.getPropertyValue("--c");const b=document.createElement("div");b.className="selb";b.style.setProperty("--c",color);b.style.left=r.x+"px";b.style.top=r.y+"px";b.innerHTML="<i></i><i></i><i></i><i></i><em></em>";b.querySelector("em").textContent=`${Math.round(r.w)} × ${Math.round(r.h)}`;layer.appendChild(b);
     b.offsetWidth;b.style.width=r.w+"px";b.style.height=Math.min(r.h,innerHeight*1.2)+"px";b.classList.add("go");move(c,r.x+r.w,r.y+Math.min(r.h,innerHeight*1.2));
     await sleep(480);el.classList.add("built");await sleep(260);b.classList.add("out");setTimeout(()=>b.remove(),400);
   }
-  async function doType(c,el){
-    const t=texts.get(el);if(!t)return;c.classList.add("t");
+  async function doType(c,el,p){
+    const t=texts.get(el);if(!t)return;if(p.fast){restore(el);return}c.classList.add("t");
     const r0=page(el.getBoundingClientRect());move(c,r0.x-2,r0.y+2);await sleep(480);
     const total=t.full.join("").length,per=Math.max(1,Math.ceil(total/40));
-    for(let i=0;i<t.nodes.length;i++){const full=t.full[i];for(let j=0;j<=full.length;j+=per){if(skip||!texts.has(el))return;t.nodes[i].textContent=full.slice(0,j);
+    for(let i=0;i<t.nodes.length;i++){const full=t.full[i];for(let j=0;j<=full.length;j+=per){if(skip||!texts.has(el))return;if(p.fast){restore(el);return}t.nodes[i].textContent=full.slice(0,j);
       try{const rg=document.createRange();rg.setStart(t.nodes[i],t.nodes[i].textContent.length);const rr=rg.getClientRects()[0]||t.nodes[i].parentNode.getBoundingClientRect();move(c,rr.left+scrollX,rr.top+scrollY+2)}catch(e){}
       await sleep(16)}t.nodes[i].textContent=full}
     restore(el);
   }
+  let current=null;
   async function build(p){
+    current=p;
     const lanes=curs.map(()=>[]);p.items.forEach((it,i)=>lanes[i%lanes.length].push(it));
-    await Promise.all(lanes.map(async(l,i)=>{await sleep(i*150);for(const [el,m] of l){if(skip)return;await (m==="box"?doBox(curs[i],el):doType(curs[i],el))}}));
+    await Promise.all(lanes.map(async(l,i)=>{await sleep(i*150);for(const [el,m] of l){if(skip)return;await (m==="box"?doBox(curs[i],el,p):doType(curs[i],el,p))}}));
     p.done=true;
   }
   const queue=[];let running=false;
@@ -735,7 +758,7 @@ let stopBuild=()=>{};
   function finish(){skip=true;io&&io.disconnect();document.querySelectorAll(".bt").forEach(e=>e.classList.add("built"));[...texts.keys()].forEach(restore);curs.forEach(c=>c.style.opacity=0);setTimeout(()=>{layer.innerHTML=""},450);ROOT.classList.remove("build")}
   stopBuild=finish;
   try{
-    io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const p=plans.find(x=>x.el===e.target);if(p&&!p.done&&!queue.includes(p)){queue.push(p);io.unobserve(e.target);pump()}}),{rootMargin:"0px 0px -22% 0px"});
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const p=plans.find(x=>x.el===e.target);if(p&&!p.done&&!queue.includes(p)){const off=x=>{const r=x.el.getBoundingClientRect();return r.bottom<0||r.top>innerHeight};if(current&&current!==p&&!current.done&&off(current))current.fast=true;queue.forEach(q=>{if(off(q))q.fast=true});queue.push(p);io.unobserve(e.target);pump()}}),{rootMargin:"0px 0px -22% 0px"});
     plans.forEach(p=>io.observe(p.el));
   }catch(e){finish()}
   setTimeout(()=>{if(!skip&&!running&&!queue.length&&plans.every(p=>p.done))finish()},100);
