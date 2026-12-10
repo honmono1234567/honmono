@@ -101,6 +101,9 @@ a:hover>.lbl>span,button:hover>.lbl>span{transform:translateY(-100%)}
 @media(max-width:1180px){.menu{gap:22px}}
 .oplink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;text-decoration:none;color:var(--mute)}
 .oplink:hover{color:var(--ink);border-color:#4a4a50}
+.oplink.prog{color:var(--ink);border-color:rgba(255,90,31,.55);font:600 14px/1 "Pretendard Variable",Pretendard,sans-serif}
+.oplink.prog:hover{border-color:var(--acc);background:rgba(255,90,31,.1)}
+@media(max-width:420px){.oplink.prog{padding:0 9px}.right{gap:6px}}
 @media(max-width:560px){.oplink{padding:0 10px}.right{gap:8px}}
 @media(max-width:980px){.menu{display:none}.nav .wrap{grid-template-columns:minmax(0,1fr) auto}}
 @media(max-width:560px){.live{display:none}.nav .btn{padding-left:14px;font-size:14px}}
@@ -108,7 +111,7 @@ a:hover>.lbl>span,button:hover>.lbl>span{transform:translateY(-100%)}
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
   <a class="logo" href="#top"><span>혼</span>혼모노<sup>®</sup></a>
   <div class="menu"><a href="#about">소개</a><a href="#questions">네 개의 질문</a><a href="#info">안내</a><a href="#faq">FAQ</a></div>
-  <div class="right"><span class="live mono" id="live">12.10 THU 19:00</span><a class="oplink mono" href="#operator">로그인</a><a class="btn o" href="#apply">사전 신청 <i>↗</i></a></div>
+  <div class="right"><span class="live mono" id="live">12.10 THU 19:00</span><a class="oplink prog" href="#program">프로그램</a><a class="oplink mono" href="#operator">로그인</a><a class="btn o" href="#apply">사전 신청 <i>↗</i></a></div>
 </div></nav>
 
 <style>
@@ -438,6 +441,13 @@ body.opmode>*:not(.op):not(.modal):not(script):not(style){display:none!important
 .opmain{padding-top:48px;padding-bottom:100px}
 .ophead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .ophead .lead{font-size:15px}
+.optabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px;max-width:560px}
+.optabs button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:0 18px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--mute);font:600 16px/1.2 "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;transition:all .2s}
+.optabs button b{font:500 13px/1 "JetBrains Mono",monospace;color:var(--dim)}
+.optabs button[aria-selected=true]{border-color:var(--acc);background:rgba(255,90,31,.1);color:var(--ink)}
+.optabs button[aria-selected=true] b{color:var(--acc)}
+#tabPre[hidden],#tabProg[hidden]{display:none}
+.optabs button[hidden]{display:none}
 .verwarn{border:1px solid rgba(255,90,31,.5);background:rgba(255,90,31,.1);color:var(--ink);border-radius:14px;padding:14px 16px;margin:0 0 14px;line-height:1.6}
 .verwarn[hidden]{display:none}
 .verwarn b{color:var(--acc2)}
@@ -514,7 +524,7 @@ footer{border-top:1px solid var(--line);padding-top:clamp(70px,9vw,120px);overfl
   <div class="fg">
     <div><h2 class="h2">가짜를 벗고,<br>진짜 나를 만나러.</h2><p class="lead">12월 10일 목요일 저녁 7시, 아이플렉스에서 기다릴게요.</p><a class="btn o" href="#apply">사전 신청하기 <i>↗</i></a></div>
     <div class="fc">
-      <div><p class="mono">Sitemap</p><a href="#about">소개</a><a href="#questions">네 개의 질문</a><a href="#info">안내</a><a href="#faq">FAQ</a></div>
+      <div><p class="mono">Sitemap</p><a href="#program">프로그램</a><a href="#about">소개</a><a href="#questions">네 개의 질문</a><a href="#info">안내</a><a href="#faq">FAQ</a></div>
       <div><p class="mono">Date</p><span>2026.12.10 (목)</span><span>19:00</span></div>
       <div><p class="mono">Place</p><span>아이플렉스</span><p class="mono" style="margin-top:22px">Staff</p><a href="#operator">로그인 →</a></div>
     </div>
@@ -522,6 +532,102 @@ footer{border-top:1px solid var(--line);padding-top:clamp(70px,9vw,120px);overfl
   <div class="giant" aria-hidden="true">혼모노</div>
   <div class="fb mono"><span>© 2026 인문학 강연회 「혼모노」</span><span>성해나 소설집 『혼모노』 문학 강연</span></div>
 </div></footer>
+
+<style>
+/* ===== 프로그램 화면 (같은 사이트 안) ===== */
+body.pvmode>*:not(#progView):not(.modal):not(script):not(style){display:none!important}
+body:not(.pvmode) #progView{display:none}
+#progView.pvbuild .tc:not(.v){opacity:0}
+#progView.pvbuild .bt:not(.built){opacity:0;transform:translateY(8px)}
+#progView .tc{transition:opacity .12s}
+#progView .pvnav .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;height:72px}
+#progView .pvnav .logo em{font-style:normal;color:var(--acc);border:1px solid rgba(255,90,31,.4);border-radius:6px;padding:3px 7px;font:500 11px/1 "JetBrains Mono",monospace}
+#progView .pvnav .right{gap:10px}
+#progView .pvback{white-space:nowrap}
+@media(max-width:520px){#progView .pvfull{display:none}#progView .pvback{padding:0 14px;font-size:16px}}
+#progView .pvhero{position:relative;padding:clamp(56px,8vw,104px) 0 clamp(36px,5vw,60px);overflow:hidden}
+#progView .pvhero::before{content:"";position:absolute;left:-10%;right:-10%;top:-40%;height:90%;background:radial-gradient(45% 55% at 30% 35%,rgba(255,90,31,.18),transparent 70%);pointer-events:none}
+#progView .pvhero .wrap{position:relative}
+#progView .pvh1{font:600 clamp(44px,7.4vw,104px)/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.05em;margin:30px 0 26px;text-wrap:balance}
+#progView .phead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+#progView .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+#progView .pc{display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,30px);transition:border-color .25s,box-shadow .25s,opacity .7s,transform .7s}
+#progView .pc:hover{border-color:#3b3b41}
+#progView .pc.sel{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,31,.12)}
+#progView .pc .ptop2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#progView .pc .no{color:var(--acc);font:500 13px/1 "JetBrains Mono",monospace}
+#progView .pc .st{border:1px solid var(--line2);border-radius:999px;padding:5px 10px;color:var(--mute);font-size:11px}
+#progView .pc .st.open{border-color:rgba(62,207,114,.5);color:var(--ok)}
+#progView .pc h3{margin:0;font:600 clamp(22px,2.2vw,28px)/1.2 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.02em}
+#progView .pc .desc{margin:0;color:var(--mute);font-size:15.5px}
+#progView .pc dl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px 12px;margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px}
+#progView .pc dt{color:var(--dim);font:500 11.5px/1.7 "JetBrains Mono","Nanum Gothic Coding",monospace}
+#progView .pc dd{margin:0}
+#progView .pc .big3{margin:4px 0 -6px;font:700 clamp(56px,6vw,84px)/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.05em;color:var(--ink)}
+#progView .pc.sel .big3{color:var(--acc)}
+#progView .pc .pnote{margin:0;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font:500 12px/1.6 "JetBrains Mono","Nanum Gothic Coding",monospace}
+#progView .pc .pick{margin-top:auto;justify-content:space-between}
+#progView .pc.sel .pick{background:var(--acc);border-color:var(--acc);color:#140904}
+#progView .pc.sel .pick i{background:#140904;color:var(--acc)}
+#progView .pc.pre{opacity:0;transform:translateY(16px)}
+#progView .sample[hidden]{display:none}
+#progView .sample{display:inline-block;margin-top:14px;color:var(--dim);font-size:11px}
+#progView .pvapply{border-top:1px solid var(--line);padding:clamp(70px,9vw,120px) 0}
+#progView .pvag{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px);align-items:start}
+#progView .picked{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+#progView .picked span{border:1px solid var(--acc);border-radius:999px;padding:4px 10px;font-size:13px}
+#progView .pvfoot{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--dim)}
+#progView .pvfoot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+#progView .pvfoot a{color:var(--mute);text-decoration:none}
+#progView .pvfoot a:hover{color:var(--ink)}
+@media(max-width:820px){#progView .pvag{grid-template-columns:1fr}}
+@media(max-width:520px){#progView .pvnav .logo em{display:none}#progView .pvnav .btn{padding-left:14px;font-size:14px}}
+</style>
+<div id="progView">
+  <div class="blayer" id="pv_layer" aria-hidden="true"></div>
+  <nav class="nav pvnav" aria-label="프로그램 메뉴"><div class="wrap">
+    <a class="logo" href="#top"><span>혼</span>혼모노 <em>Program</em></a>
+    <div class="right"><a class="oplink pvback" href="#top">←<span class="pvfull">&nbsp;강연 사이트</span></a><button type="button" class="btn o" id="pv_go">프로그램 신청 <i>↗</i></button></div>
+  </div></nav>
+  <header class="pvhero"><div class="wrap">
+    <span class="badge mono">2026 인문학 강연회 <em>「혼모노」 이후</em></span>
+    <h2 class="pvh1">강연이 끝나도,<br><span class="acc">진짜 나</span>를 찾는 시간은 이어져요.</h2>
+    <p class="lead">강연에서 시작한 이야기를 더 깊이 나눌 수 있도록 단기 · 중기 · 장기 프로그램을 준비하고 있어요. 자세한 내용은 강연에서 소개하고, 원하는 기간을 미리 신청해 두실 수 있어요.</p>
+  </div></header>
+  <section style="padding-bottom:clamp(70px,9vw,120px)"><div class="wrap">
+    <div class="phead"><div><p class="tag mono"><b>[01]</b> 이어지는 프로그램</p><h2 class="h2">원하는 기간을 골라주세요.</h2></div><p class="lead" style="font-size:15px">여러 개를 함께 신청할 수 있어요.</p></div>
+    <div class="pgrid" id="pv_grid"></div>
+    <p class="sample mono" id="pv_sample" hidden>※ 위 프로그램 내용은 예시예요. 실제 프로그램이 정해지면 바뀝니다.</p>
+  </div></section>
+  <section class="pvapply" id="pv_apply"><div class="wrap"><div class="pvag">
+    <div>
+      <p class="tag mono"><b>[02]</b> 프로그램 신청</p>
+      <h2 class="h2">함께할 <span class="acc">다음 이야기</span>를 신청해요.</h2>
+      <p class="lead" style="margin-top:18px">신청하신 분께 프로그램 일정과 장소를 연락처로 따로 안내해 드려요.</p>
+    </div>
+    <div>
+      <form id="pv_f" novalidate>
+        <div class="fl" role="group" aria-labelledby="pv_lp"><span class="lab" id="pv_lp">신청할 프로그램 (단기 · 중기 · 장기)<span class="req">*</span></span><p class="hint mono">여러 개 골라도 돼요</p><div class="chips" id="pv_chips"></div></div>
+        <div class="two">
+          <div class="fl"><label class="lab" for="pv_name">이름<span class="req">*</span></label><input id="pv_name" type="text" maxlength="30" autocomplete="name" placeholder="이름을 적어주세요"></div>
+          <div class="fl"><label class="lab" for="pv_contact">연락처<span class="req">*</span></label><input id="pv_contact" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="전화번호"></div>
+        </div>
+        <div class="fl"><label class="lab" for="pv_attended">「혼모노」 강연에 오셨나요?</label><select id="pv_attended"><option value="">선택 안 함</option><option>참석했어요</option><option>참석하지 못했어요</option></select></div>
+        <div class="fl"><label class="lab" for="pv_wish">프로그램에 바라는 점</label><textarea id="pv_wish" maxlength="400" placeholder="듣고 싶은 이야기, 궁금한 점 등을 자유롭게 적어주세요"></textarea></div>
+        <div class="checks"><label class="check"><input type="checkbox" id="pv_agree"> <span>프로그램 안내를 위해 이름과 연락처를 모으고, 프로그램이 끝나면 지우는 데 동의합니다.<span class="req">*</span></span></label></div>
+        <div class="end"><button class="btn o" type="submit" id="pv_btn">프로그램 신청하기 <i>↗</i></button><p class="msg" id="pv_msg" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="done" id="pv_done" role="status">
+        <span class="run mono">신청 완료</span>
+        <p class="big">고마워요, <span id="pv_doneName"></span>님.<br>프로그램 신청이 접수됐어요.</p>
+        <p class="lead">일정과 장소는 남겨주신 연락처로 안내해 드릴게요.</p>
+        <div class="picked" id="pv_picked"></div>
+        <button type="button" class="btn" id="pv_edit" style="margin-top:22px">신청 내용 고치기 <i>↗</i></button>
+      </div>
+    </div>
+  </div></div></section>
+  <footer class="pvfoot"><div class="wrap"><span class="mono">© 2026 인문학 강연회 「혼모노」</span><a class="mono" href="#top">← 강연 사이트로 돌아가기</a></div></footer>
+</div>
 
 <div class="modal" id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lgT">
   <div class="mbox spot">
@@ -550,7 +656,12 @@ footer{border-top:1px solid var(--line);padding-top:clamp(70px,9vw,120px);overfl
     <div class="opr"><span class="live mono" id="opLive">실시간 연결 중</span><button type="button" class="btn" id="opPw">비밀번호 바꾸기 <i>↗</i></button><button type="button" class="btn" id="opOut">로그아웃 <i>↗</i></button></div>
   </div></header>
   <main class="wrap opmain">
-    <div class="ophead"><div><p class="tag mono"><b>[OP]</b> 신청 현황</p><h2 class="h2">신청서 <span class="acc" id="opTotal">0</span>건</h2></div><p class="lead" id="opUpd">새 신청서가 들어오면 바로 반영돼요.</p></div>
+    <div class="ophead"><div><p class="tag mono"><b>[OP]</b> 신청 현황</p><h2 class="h2">신청 현황</h2></div><p class="lead" id="opUpd">새 신청서가 들어오면 바로 반영돼요.</p></div>
+    <div class="optabs" role="tablist" aria-label="신청서 종류">
+      <button type="button" role="tab" id="tPre" aria-selected="true" aria-controls="tabPre"><span>사전 신청</span><b><span id="opTotal">0</span>건</b></button>
+      <button type="button" role="tab" id="tProg" aria-selected="false" aria-controls="tabProg"><span>프로그램 신청</span><b><span id="pTotal">0</span>건</b></button>
+    </div>
+    <div id="tabPre" role="tabpanel" aria-labelledby="tPre">
     <p class="verwarn" id="verWarn" hidden>⚠ 구글 Apps Script가 예전 버전이라 <b>생년월일이 저장되지 않고 있어요.</b> Apps Script에 새 코드(apps-script.txt)를 붙여 넣고 <b>배포 → 배포 관리 → ✏️ → 버전: 새 버전 → 배포</b>를 해주세요.</p>
     <div class="kpis">
       <div class="sc spot"><b id="kTotal">0</b><span class="mono">전체 신청</span></div>
@@ -581,6 +692,17 @@ footer{border-top:1px solid var(--line);padding-top:clamp(70px,9vw,120px);overfl
       <div class="tblwrap" id="tblwrap" hidden><table class="tbl" id="tbl"></table></div>
       <textarea id="csvBox" class="csvbox" readonly hidden aria-label="복사용 표"></textarea>
     </section>
+    </div>
+    <div id="tabProg" role="tabpanel" aria-labelledby="tProg" hidden>
+    <section class="panel" id="progPanel">
+      <div class="ptop"><h3 class="mono">프로그램 신청서 목록</h3><button type="button" class="btn" id="cpProg">표로 복사 (CSV) <i>↗</i></button></div>
+      <p class="verwarn" id="pWarn" hidden>⚠ 구글 Apps Script가 예전 버전이라 프로그램 신청을 받지 못하고 있어요. 새 코드(apps-script.txt)를 붙여 넣고 <b>배포 → 배포 관리 → ✏️ → 버전: 새 버전 → 배포</b>를 해주세요.</p>
+      <div id="pBars"></div>
+      <div class="tools" style="margin-top:18px"><input type="text" id="pq" placeholder="이름, 연락처, 바라는 점으로 찾기" aria-label="프로그램 신청서 검색"><select id="pf" aria-label="프로그램으로 거르기"><option value="">모든 프로그램</option></select><span></span></div>
+      <p class="mono cnt" id="pCnt"></p>
+      <div class="tblwrap"><table class="tbl" id="pTbl"></table></div>
+    </section>
+    </div>
   </main>
 </div>
 
@@ -639,7 +761,11 @@ const API=(CONFIG.SHEET_API||"").trim();
 let db=null,uid=null,usr=null,mode="none"; // "claude" | "sheet" | "none"
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const myKey=(()=>{let k=LS.get("hm_key");if(!k){k=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));LS.set("hm_key",k)}return k})();
-async function api(action,payload){const r=await fetch(API,{method:"POST",body:JSON.stringify({action,...payload})});const j=await r.json();if(!j.ok){const e=new Error(j.error||"fail");e.code=j.error;throw e}return j}
+async function api(action,payload){let r,j;
+  try{r=await fetch(API,{method:"POST",body:JSON.stringify({action,...payload})})}catch(err){const e=new Error("network");e.code="network";throw e}
+  try{j=await r.json()}catch(err){const e=new Error("not_json");e.code="not_json";throw e}
+  if(!j.ok){const e=new Error(j.error||"fail");e.code=j.error;e.detail=j.detail||"";throw e}return j}
+const whyText=err=>err.code==="network"?"구글 서버에 닿지 못했어요. 인터넷 연결이나 웹 앱 배포의 '액세스 권한: 모든 사용자' 설정을 확인해주세요.":err.code==="not_json"?"구글 서버가 오류 화면을 돌려줬어요. Apps Script를 새 버전으로 배포했는지, 권한 승인을 했는지 확인해주세요.":err.code==="bad_action"?"구글 Apps Script가 예전 버전이에요. 새 코드를 붙여 넣고 '새 버전'으로 배포해주세요.":err.code==="server"?"Apps Script 실행 중 오류: "+(err.detail||"알 수 없음"):"오류: "+(err.code||err.message);
 const ready=(async()=>{
   try{
     const c=window.claude;
@@ -697,7 +823,7 @@ $("f").addEventListener("submit",async e=>{
     $("apply").scrollIntoView({block:"start"});
   }catch(err){
     clearTimeout(t);$("btn").disabled=false;
-    saveDraft();msg(err&&err.message==="nodb"?"신청서를 저장할 곳이 연결되지 않았어요. 작성한 내용은 이 기기에 임시로 남겨 두었어요.":"저장하지 못했어요. 작성한 내용은 남겨 두었으니 잠시 뒤 다시 눌러주세요.",true);
+    saveDraft();msg(err&&err.message==="nodb"?"신청서를 저장할 곳이 연결되지 않았어요. 작성한 내용은 이 기기에 임시로 남겨 두었어요.":"저장하지 못했어요. 작성한 내용은 남겨 두었어요. ("+(err&&err.code?whyText(err):"잠시 뒤 다시 눌러주세요")+")",true);
   }
 });
 
@@ -817,8 +943,8 @@ $("lgF").addEventListener("submit",async e=>{
     await Promise.race([ready,new Promise(r=>setTimeout(r,6000))]);
     if(MODE()==="sheet"){
       if(fails>=3)await new Promise(r=>setTimeout(r,Math.min(8000,1000*fails)));
-      try{const j=await api("list",{id,pw});sheetVer=j.ver||0;fails=0;opCred={id,pw};rows=normRows(j.rows);lgMsg("");$("lgF").reset();LG.hidden=true;enterOp()}
-      catch(err){fails++;lgMsg(err.code==="auth"?"아이디 또는 비밀번호가 맞지 않아요.":"서버에 연결하지 못했어요. 잠시 뒤 다시 시도해주세요.",true);$("lgPw").value="";$("lgPw").focus()}
+      try{const j=await api("list",{id,pw});sheetVer=j.ver||0;fails=0;opCred={id,pw};rows=normRows(j.rows);lgMsg("");$("lgF").reset();LG.hidden=true;enterOp();loadPrograms()}
+      catch(err){fails++;lgMsg(err.code==="auth"?"아이디 또는 비밀번호가 맞지 않아요.":"로그인하지 못했어요. "+whyText(err),true);$("lgPw").value="";$("lgPw").focus()}
       return}
     if(!db||!usr){lgMsg("로그인할 수 있는 저장소가 연결되지 않았어요.",true);return}
     if(!(window.crypto&&crypto.subtle))throw new Error("crypto");
@@ -854,10 +980,161 @@ $("opOut").addEventListener("click",exitOp);
 function route(){if(location.hash==="#operator"){if(inOp)return;openLogin()}else if(inOp)exitOp()}
 addEventListener("hashchange",route);if(location.hash==="#operator")setHash("");
 
+
+// ===== 프로그램 화면 =====
+// 프로그램 목록 — 여기만 고치면 카드와 신청서가 함께 바뀌어요.
+// 실제 내용으로 바꾼 뒤 PROGRAM_SAMPLE 을 false 로 바꾸면 '예시' 안내가 사라져요.
+const PROGRAMS=[
+  {id:"short",tag:"단기",title:"단기 프로그램",desc:"짧게 경험해 보고 싶은 분께 맞는 프로그램이에요.",note:"자세한 내용은 강연에서 소개해요",open:true},
+  {id:"mid",tag:"중기",title:"중기 프로그램",desc:"강연의 이야기를 조금 더 이어가고 싶은 분께 맞는 프로그램이에요.",note:"자세한 내용은 강연에서 소개해요",open:true},
+  {id:"long",tag:"장기",title:"장기 프로그램",desc:"오래 함께하며 진짜 나를 찾아가고 싶은 분께 맞는 프로그램이에요.",note:"자세한 내용은 강연에서 소개해요",open:true}
+];
+const PROGRAM_SAMPLE=false;
+(function(){
+  const pKey=(()=>{let k=LS.get("hm_pkey");if(!k){k=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));LS.set("hm_pkey",k)}return k})();
+  $("pv_sample").hidden=!PROGRAM_SAMPLE;
+  $("pv_grid").innerHTML=PROGRAMS.map((p,i)=>`<article class="pc pre" data-id="${esc(p.id)}">
+    <div class="ptop2"><span class="no">${String(i+1).padStart(2,"0")}</span><span class="st mono ${p.open?"open":""}">${p.open?"신청 받는 중":"마감"}</span></div>
+    <p class="big3">${esc(p.tag)}</p>
+    <h3>${esc(p.title)}</h3><p class="desc">${esc(p.desc)}</p>
+    <p class="pnote">${esc(p.note)}</p>
+    ${p.open?`<button type="button" class="btn pick" data-id="${esc(p.id)}">이 프로그램 담기 <i>+</i></button>`:`<button type="button" class="btn pick" disabled>마감되었어요</button>`}
+  </article>`).join("");
+  $("pv_chips").innerHTML=PROGRAMS.filter(p=>p.open).map(p=>`<label class="chip"><input type="checkbox" name="pv_pg" value="${esc(p.id)}"><span>${esc(p.title)}</span></label>`).join("");
+  const pick=()=>[...document.querySelectorAll('input[name=pv_pg]:checked')].map(x=>x.value);
+  const setPick=ids=>document.querySelectorAll('input[name=pv_pg]').forEach(x=>x.checked=(ids||[]).includes(x.value));
+  const sync=()=>{const p=pick();document.querySelectorAll("#pv_grid .pc").forEach(c=>{const on=p.includes(c.dataset.id);c.classList.toggle("sel",on);const b=c.querySelector(".pick:not([disabled]) .lbl");if(b)b.querySelectorAll("span").forEach(x=>x.textContent=on?"담았어요":"이 프로그램 담기");const ic=c.querySelector(".pick:not([disabled]) i");if(ic)ic.textContent=on?"✓":"+"})};
+  const goApply=()=>$("pv_apply").scrollIntoView({behavior:"smooth",block:"start"});
+  $("pv_go").addEventListener("click",goApply);
+  $("pv_grid").addEventListener("click",e=>{const b=e.target.closest(".pick[data-id]");if(!b)return;const cb=[...document.querySelectorAll('input[name=pv_pg]')].find(x=>x.value===b.dataset.id);if(!cb)return;cb.checked=!cb.checked;sync();save();if(cb.checked)goApply()});
+  $("pv_chips").addEventListener("change",sync);
+  // 버튼 글자 롤링 (메인과 같은 효과)
+  document.querySelectorAll("#progView .btn").forEach(b=>{const n=[...b.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(!n)return;const t=n.textContent.trim();const w=document.createElement("span");w.className="lbl";w.innerHTML=`<span>${esc(t)}</span><span aria-hidden="true">${esc(t)}</span>`;b.replaceChild(w,n)});
+  const IDS=["pv_name","pv_contact","pv_attended","pv_wish"];
+  const save=()=>{if($("pv_f").style.display==="none")return;LS.set("hm_pdraft",{...Object.fromEntries(IDS.map(i=>[i,$(i).value])),programs:pick(),agree:$("pv_agree").checked})};
+  $("pv_f").addEventListener("input",save);$("pv_f").addEventListener("change",save);
+  const fillP=v=>{IDS.forEach(i=>{const k=i.slice(3);if(v[i]!=null)$(i).value=v[i];else if(v[k]!=null)$(i).value=v[k]});setPick(v.programs);$("pv_agree").checked=!!v.agree;sync()};
+  const pmsg=(t,err)=>{$("pv_msg").textContent=t;$("pv_msg").className="msg"+(err?" err":"")};
+  const doneP=v=>{$("pv_doneName").textContent=v.name||"";$("pv_picked").innerHTML=(v.programs||[]).map(id=>{const p=PROGRAMS.find(x=>x.id===id);return `<span>${esc(p?p.title:id)}</span>`}).join("");$("pv_f").style.display="none";$("pv_done").style.display="block"};
+  $("pv_edit").addEventListener("click",()=>{$("pv_done").style.display="none";$("pv_f").style.display="grid";pmsg("")});
+  const lastP=LS.get("hm_plast"),draftP=LS.get("hm_pdraft");
+  if(lastP){fillP(lastP);doneP(lastP)}else if(draftP)fillP(draftP);
+  $("pv_f").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const v={programs:pick(),name:$("pv_name").value.trim(),contact:$("pv_contact").value.trim(),attended:$("pv_attended").value,wish:$("pv_wish").value.trim(),agree:$("pv_agree").checked};
+    v.titles=v.programs.map(id=>(PROGRAMS.find(p=>p.id===id)||{}).title||id);
+    if(!v.programs.length){pmsg("신청할 프로그램을 하나 이상 골라주세요.",true);return}
+    if(!v.name){pmsg("이름을 적어주세요.",true);$("pv_name").focus();return}
+    if(!v.contact){pmsg("연락처를 적어주세요.",true);$("pv_contact").focus();return}
+    if(!v.agree){pmsg("수집 동의에 체크해주세요.",true);$("pv_agree").focus();return}
+    if(!API){save();pmsg("신청서를 저장할 곳이 연결되지 않았어요. 작성한 내용은 이 기기에 남겨 두었어요.",true);return}
+    $("pv_btn").disabled=true;pmsg("보내는 중…");
+    try{await api("program_submit",{key:pKey,data:v});v.at=new Date().toISOString();LS.set("hm_plast",v);LS.del("hm_pdraft");pmsg("");doneP(v);$("pv_apply").scrollIntoView({block:"start"})}
+    catch(err){save();pmsg(err.code==="bad_action"?"아직 프로그램 신청을 받을 준비가 안 됐어요. 운영자에게 알려주세요. (Apps Script 예전 버전)":"보내지 못했어요. 작성한 내용은 남겨 두었어요. ("+whyText(err)+")",true)}
+    finally{$("pv_btn").disabled=false}
+  });
+  // 화면에 들어오면 카드 나타나기
+  document.querySelectorAll("#pv_grid .pc").forEach(c=>c.classList.remove("pre"));
+})();
+
+// ===== 프로그램 화면 빌드 효과 (메인과 같은 커서 연출) =====
+const pvFx=(()=>{
+  const PV=$("progView"),layer=$("pv_layer");
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const CREW=[["기획","#f5c84b"],["디자인","#ff5fa2"],["원고","#4f8cff"],["방청객","#3ecf72"],["강연자","#ff5a1f"]];
+  const PLAN=[
+    {el:"#progView .pvhero",items:[[".pvnav .right","box"],[".pvhero .badge","box"],[".pvh1","type"],[".pvhero .lead","type"]]},
+    {el:"#pv_grid",items:[["#progView .phead .tag","type"],["#progView .phead .h2","type"],["#progView .phead .lead","type"],...[...document.querySelectorAll("#pv_grid .pc")].map((c,i)=>[`#pv_grid .pc:nth-child(${i+1})`,"box"])]},
+    {el:"#pv_apply",items:[["#pv_apply .tag","type"],["#pv_apply .h2","type"],["#pv_apply .lead","type"],["#pv_f","box"]]}
+  ];
+  const plans=PLAN.map(p=>({el:document.querySelector(p.el),items:p.items.map(([q,m])=>[document.querySelector(q),m]).filter(x=>x[0])})).filter(p=>p.el);
+  // 글자를 한 글자씩 감싸 둠 (높이가 변하지 않게 '투명→보이기'로 타이핑)
+  const spans=new Map();
+  plans.forEach(p=>p.items.forEach(([el,m])=>{
+    if(m==="box"){el.classList.add("bt");return}
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=w.nextNode())if(n.textContent.trim())nodes.push(n);
+    const list=[];nodes.forEach(x=>{const f=document.createDocumentFragment();for(const ch of x.textContent){const sp=document.createElement("span");sp.className="tc";sp.textContent=ch;f.appendChild(sp);list.push(sp)}x.parentNode.replaceChild(f,x)});
+    spans.set(el,list);
+  }));
+  const ARROW='<svg viewBox="0 0 16 16"><path d="M1 1l13 5.5-5.6 1.7L6.6 14z" fill="currentColor" stroke="#111" stroke-width="1"/></svg>';
+  let run=0,curs=[],io=null,queue=[],busy=false,current=null;
+  const move=(c,x,y)=>c.style.transform=`translate(${x}px,${y}px)`;
+  const page=r=>({x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height});
+  const showAll=el=>{const l=spans.get(el);if(l)l.forEach(x=>x.classList.add("v"))};
+  function reset(){plans.forEach(p=>{p.done=false;p.fast=false;p.items.forEach(([el,m])=>{if(m==="box")el.classList.remove("built");else (spans.get(el)||[]).forEach(x=>x.classList.remove("v"))})})}
+  function finishAll(){plans.forEach(p=>{p.done=true;p.items.forEach(([el,m])=>{if(m==="box")el.classList.add("built");else showAll(el)})})}
+  async function doBox(c,el,p,my){
+    const r=page(el.getBoundingClientRect());if(!r.w||!r.h||p.fast){el.classList.add("built");return}
+    c.classList.remove("t");move(c,r.x,r.y);await sleep(480);if(my!==run)return;if(p.fast){el.classList.add("built");return}
+    const b=document.createElement("div");b.className="selb";b.style.setProperty("--c",c.style.getPropertyValue("--c"));b.style.left=r.x+"px";b.style.top=r.y+"px";b.innerHTML="<i></i><i></i><i></i><i></i><em></em>";b.querySelector("em").textContent=`${Math.round(r.w)} × ${Math.round(r.h)}`;layer.appendChild(b);
+    const h=Math.min(r.h,innerHeight*1.2);b.offsetWidth;b.style.width=r.w+"px";b.style.height=h+"px";b.classList.add("go");move(c,r.x+r.w,r.y+h);
+    await sleep(460);el.classList.add("built");await sleep(240);b.classList.add("out");setTimeout(()=>b.remove(),400);
+  }
+  async function doType(c,el,p,my){
+    const sp=spans.get(el)||[];if(!sp.length)return;if(p.fast){showAll(el);return}
+    c.classList.add("t");const r0=page(el.getBoundingClientRect());move(c,r0.x-2,r0.y+2);await sleep(440);
+    const per=Math.max(1,Math.ceil(sp.length/40));
+    for(let j=0;j<sp.length;j+=per){if(my!==run)return;if(p.fast){showAll(el);return}
+      const end=Math.min(sp.length,j+per);for(let k2=j;k2<end;k2++)sp[k2].classList.add("v");
+      const rr=sp[end-1].getBoundingClientRect();move(c,rr.right+scrollX,rr.top+scrollY+2);await sleep(16)}
+    showAll(el);
+  }
+  async function build(p,my){
+    current=p;const lanes=curs.map(()=>[]);p.items.forEach((it,i)=>lanes[i%lanes.length].push(it));
+    await Promise.all(lanes.map(async(l,i)=>{await sleep(i*140);for(const [el,m] of l){if(my!==run)return;await (m==="box"?doBox(curs[i],el,p,my):doType(curs[i],el,p,my))}}));
+    p.done=true;
+  }
+  async function pump(my){if(busy)return;busy=true;while(queue.length&&my===run){await build(queue.shift(),my)}busy=false;if(my===run&&plans.every(p=>p.done))end()}
+  function end(){io&&io.disconnect();curs.forEach(c=>c.style.opacity=0);setTimeout(()=>{if(!busy)layer.innerHTML=""},450);PV.classList.remove("pvbuild")}
+  function start(){
+    stop();const my=++run;reset();PV.classList.add("pvbuild");layer.innerHTML="";queue=[];busy=false;
+    curs=CREW.map(([name,c],i)=>{const d=document.createElement("div");d.className="cur";d.style.setProperty("--c",c);d.style.color=c;d.innerHTML=ARROW+'<span class="ib"></span><b></b>';d.querySelector("b").textContent=name;layer.appendChild(d);move(d,innerWidth*(.15+.17*i),scrollY+innerHeight*(.3+.12*(i%3)));return d});
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||my!==run)return;const p=plans.find(x=>x.el===e.target);if(p&&!p.done&&!queue.includes(p)){const off=x=>{const r=x.el.getBoundingClientRect();return r.bottom<0||r.top>innerHeight};if(current&&current!==p&&!current.done&&off(current))current.fast=true;queue.forEach(q=>{if(off(q))q.fast=true});queue.push(p);io.unobserve(e.target);pump(my)}}),{rootMargin:"0px 0px -22% 0px"});
+    plans.forEach(p=>io.observe(p.el));
+  }
+  function stop(){run++;io&&io.disconnect();finishAll();layer.innerHTML="";curs=[];PV.classList.remove("pvbuild");busy=false;queue=[]}
+  return {start,stop};
+})();
+// 화면 전환: #program 이면 프로그램 화면, 아니면 강연 사이트
+let inPv=false;
+function showProgram(on){
+  if(on===inPv)return;inPv=on;
+  if(on){stopBuild();if(inOp)exitOp()}
+  document.body.classList.toggle("pvmode",on);
+  const html=document.documentElement,sb=html.style.scrollBehavior;html.style.scrollBehavior="auto";scrollTo(0,0);html.style.scrollBehavior=sb;
+  if(on)requestAnimationFrame(()=>pvFx.start());else pvFx.stop();
+  document.title=on?"「혼모노」 이후 프로그램":"2026 인문학 강연회 「혼모노」";
+}
+const routeAll=()=>{if(location.hash==="#program")showProgram(true);else{showProgram(false);route()}};
+removeEventListener("hashchange",route);addEventListener("hashchange",routeAll);
+if(location.hash==="#program")showProgram(true);
+
 const fixBirth=b=>{b=String(b||"");if(/^\d{4}-\d{2}-\d{2}T/.test(b)){const d=new Date(b);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}return b.replace(/^'/,"").replace(/\./g,"-")};
 let sheetVer=0;
 const normRows=list=>(list||[]).map(r=>({...r,birth:fixBirth(r.birth),_id:r.key})).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
-async function refreshSheet(){if(!opCred)return;try{const j=await api("list",opCred);sheetVer=j.ver||0;rows=normRows(j.rows);$("opLive").textContent="20초마다 새로고침";render()}catch(e){$("opLive").textContent="연결 끊김"}}
+let pRows=[],pOK=true;
+async function loadPrograms(){if(!opCred)return;try{const j=await api("program_list",opCred);pRows=(j.rows||[]).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));pOK=true}catch(e){pOK=e.code!=="bad_action";if(!pOK)pRows=[]}renderPrograms()}
+async function refreshSheet(){if(!opCred)return;try{const j=await api("list",opCred);sheetVer=j.ver||0;rows=normRows(j.rows);$("opLive").textContent="20초마다 새로고침";render()}catch(e){$("opLive").textContent="연결 끊김"}loadPrograms()}
+let opTab="pre";
+function setTab(t){opTab=t;$("tPre").setAttribute("aria-selected",t==="pre");$("tProg").setAttribute("aria-selected",t==="prog");$("tabPre").hidden=t!=="pre";$("tabProg").hidden=t!=="prog"}
+$("tPre").addEventListener("click",()=>setTab("pre"));$("tProg").addEventListener("click",()=>{setTab("prog");loadPrograms()});
+["pq","pf"].forEach(id=>$(id).addEventListener("input",renderPrograms));
+function renderPrograms(){
+  $("tProg").hidden=MODE()!=="sheet";if(MODE()!=="sheet"){setTab("pre");return}
+  $("pWarn").hidden=pOK;$("pTotal").textContent=pRows.length;
+  const allT=[...new Set(pRows.flatMap(r=>r.programs||[]))],cur=$("pf").value;
+  $("pf").innerHTML='<option value="">모든 프로그램</option>'+allT.map(t=>`<option${t===cur?" selected":""}>${esc(t)}</option>`).join("");
+  const titles=[...new Set(pRows.flatMap(r=>r.programs||[]))];
+  const cnt=t=>pRows.filter(r=>(r.programs||[]).includes(t)).length;
+  $("pBars").innerHTML=titles.length?`<p class="mono" style="color:var(--dim);margin:0 0 6px">프로그램별 신청자 수</p>`+bars(titles,cnt):`<p class="empty">아직 들어온 프로그램 신청이 없어요.</p>`;
+  const D=v=>esc(v||"—");
+  const q=$("pq").value.trim().toLowerCase(),f=$("pf").value;
+  const list=pRows.filter(r=>(!f||(r.programs||[]).includes(f))&&(!q||[r.name,r.contact,r.wish,r.attended,...(r.programs||[])].join(" ").toLowerCase().includes(q)));
+  $("pCnt").textContent=pRows.length?`${list.length}건 표시 / 전체 ${pRows.length}건`:"";
+  $("pTbl").innerHTML=list.length?`<thead><tr>${["이름","연락처","프로그램","강연 참석","바라는 점","보낸 시각"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${list.map(r=>`<tr><td class="nw">${D(r.name)}</td><td class="nw">${D(r.contact)}</td><td>${D((r.programs||[]).join(", "))}</td><td class="nw">${D(r.attended)}</td><td>${D(r.wish)}</td><td class="nw">${D(fmt(r.updatedAt))}</td></tr>`).join("")}</tbody>`:"";
+  $("pTbl").parentElement.hidden=!list.length;
+}
+$("cpProg").addEventListener("click",e=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const csv=[["이름","연락처","프로그램","강연 참석","바라는 점","보낸 시각"].map(q).join(",")].concat(pRows.map(r=>[r.name,r.contact,(r.programs||[]).join(" / "),r.attended,r.wish,fmt(r.updatedAt)].map(q).join(","))).join("\n");copyText(csv,e.currentTarget)});
 // 필터
 const AGES=["10대 이하","20대","30대","40대","50대","60대 이상"];
 const EV_DAY=[2026,12,10];
