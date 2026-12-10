@@ -111,7 +111,7 @@ a:hover>.lbl>span,button:hover>.lbl>span{transform:translateY(-100%)}
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
   <a class="logo" href="#top"><span>혼</span>혼모노<sup>®</sup></a>
   <div class="menu"><a href="#about">소개</a><a href="#questions">네 개의 질문</a><a href="#info">안내</a><a href="#faq">FAQ</a></div>
-  <div class="right"><span class="live mono" id="live">12.10 THU 19:00</span><a class="oplink prog" href="#program">프로그램</a><a class="oplink mono" href="#operator">로그인</a><a class="btn o" href="#apply">사전 신청 <i>↗</i></a></div>
+  <div class="right"><span class="live mono" id="live">12.10 THU 19:00</span><a class="oplink mono" href="#operator">로그인</a><a class="btn o" href="#program">프로그램 <i>↗</i></a></div>
 </div></nav>
 
 <style>
@@ -133,7 +133,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.25em);animation:up .8
   <h1 aria-label="혼모노인 줄 알았는데, 모조리 가짜였다."><span class="w" style="animation-delay:.05s">혼모노인</span> <span class="w" style="animation-delay:.12s">줄</span> <span class="w" style="animation-delay:.19s">알았는데,</span> <span class="w" style="animation-delay:.26s">모조리</span> <span class="w acc" style="animation-delay:.36s">가짜</span><span class="w" style="animation-delay:.42s">였다.</span></h1>
   <div class="herorow">
     <p class="lead">잘 보이려고 애썼던 나, 괜찮은 척 버텨왔던 나, 남들이 원하는 모습으로 살아온 나. 감추고 감추다 사라진 진짜 내 모습을 함께 찾아봐요.</p>
-    <div class="ctas"><a class="btn o" href="#apply">사전 신청하기 <i>↗</i></a><a class="btn" href="#info">강연 안내 <i>↗</i></a></div>
+    <div class="ctas"><a class="btn o" href="#program">프로그램 신청하기 <i>↗</i></a><a class="btn" href="#info">강연 안내 <i>↗</i></a></div>
   </div>
 </div></header>
 
@@ -275,7 +275,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.25em);animation:up .8
 <section class="sec" id="info"><div class="wrap">
   <div class="infog">
     <div class="l"><div><p class="tag mono"><b>[03]</b> 강연 안내</p><h2 class="h2">목요일 저녁,<br>아이플렉스에서.</h2></div>
-      <div><p class="lead" style="margin-bottom:22px">성해나 소설집 『혼모노』를 함께 읽으며, 가짜와 진짜 사이의 나를 이야기하는 인문학 강연이에요.</p><a class="btn o" href="#apply">사전 신청하기 <i>↗</i></a></div></div>
+      <div><p class="lead" style="margin-bottom:22px">성해나 소설집 『혼모노』를 함께 읽으며, 가짜와 진짜 사이의 나를 이야기하는 인문학 강연이에요.</p><a class="btn o" href="#program">프로그램 신청하기 <i>↗</i></a></div></div>
     <div class="stats">
       <div class="sc"><b>12.10</b><span class="mono">2026년 · 목요일</span></div>
       <div class="sc"><b>19:00</b><span class="mono">저녁 일곱 시 시작</span></div>
@@ -336,6 +336,8 @@ label.chip.etc span{border-style:dashed}
 .msg{margin:0;font-size:14px;color:var(--mute)}
 .msg.err{color:var(--acc2)}
 .done{display:none}
+body.applyclosed #f,body.applyclosed #done{display:none!important}
+body.applyclosed #closed{display:block!important}
 .done .big{font:600 clamp(28px,3.4vw,40px)/1.15 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}
 .done .run{margin:0}
 .touch .applyg .l{position:static}
@@ -345,10 +347,10 @@ label.chip.etc span{border-style:dashed}
 <section class="sec" id="apply"><div class="wrap">
   <div class="applyg">
     <div class="l">
-      <p class="tag mono"><b>[04]</b> 사전 신청</p>
+      <p class="tag mono"><b>[04]</b> 사전 신청 · 마감</p>
       <h2 class="h2">당신의 <span class="acc">진짜</span> 고민을 들려주세요.</h2>
       <p class="lead" style="margin-top:20px">강연 전에 여러분의 이야기를 먼저 듣고 싶어요. 남겨주신 고민과 관심사는 강연을 준비하는 데 쓰입니다.</p>
-      <div class="note"><div>2–3분이면 충분해요</div><div>보낸 뒤에도 언제든 고칠 수 있어요</div><div>동의한 경우에만 익명으로 소개돼요</div></div>
+      <div class="note"><div>사전 신청은 강연 당일인 12월 10일에 마감됐어요</div><div>남겨주신 고민은 오늘 강연에 담았어요</div><div>강연 이후 프로그램은 지금 신청할 수 있어요</div></div>
     </div>
     <div>
       <form id="f" novalidate>
@@ -378,6 +380,12 @@ label.chip.etc span{border-style:dashed}
         </div>
         <div class="end"><button class="btn o" type="submit" id="btn">신청서 보내기 <i>↗</i></button><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
       </form>
+      <div class="done closedc" id="closed">
+        <span class="run mono" style="color:var(--acc)">신청 마감</span>
+        <p class="big">사전 신청이<br>마감됐어요.</p>
+        <p class="lead">함께 이야기를 보내주신 분들 모두 고마워요. 오늘 저녁 7시, 아이플렉스에서 만나요. 강연 이후 이어지는 단기 · 중기 · 장기 프로그램은 지금 신청할 수 있어요.</p>
+        <a class="btn o" href="#program" style="margin-top:24px">프로그램 신청하기 <i>↗</i></a>
+      </div>
       <div class="done" id="done" role="status">
         <span class="run mono">신청 완료</span>
         <p class="big">고마워요, <span id="doneName"></span>님.<br>이야기가 잘 전해졌어요.</p>
@@ -402,7 +410,7 @@ details p{margin:-6px 0 24px;color:var(--mute);max-width:36em}
 </style>
 <section class="sec" id="faq"><div class="wrap">
   <div class="faqg">
-    <div class="l"><div><p class="tag mono"><b>[05]</b> FAQ</p><h2 class="h2">궁금한 점,<br>미리 답했어요.</h2></div><a class="btn" href="#apply">신청서로 가기 <i>↗</i></a></div>
+    <div class="l"><div><p class="tag mono"><b>[05]</b> FAQ</p><h2 class="h2">궁금한 점,<br>미리 답했어요.</h2></div><a class="btn" href="#program">프로그램 보기 <i>↗</i></a></div>
     <div>
       <details open><summary>신청서는 왜 받나요?<i>+</i></summary><p>강연 전에 방청객의 고민과 관심사를 먼저 듣고, 그 이야기를 바탕으로 강연을 준비하기 위해서예요.</p></details>
       <details><summary>제가 쓴 고민이 강연에서 공개되나요?<i>+</i></summary><p>‘익명으로 소개해도 괜찮아요’에 체크한 경우에만, 이름 없이 소개될 수 있어요. 체크하지 않으면 강연 준비에만 쓰여요.</p></details>
@@ -522,7 +530,7 @@ footer{border-top:1px solid var(--line);padding-top:clamp(70px,9vw,120px);overfl
 </style>
 <footer><div class="wrap">
   <div class="fg">
-    <div><h2 class="h2">가짜를 벗고,<br>진짜 나를 만나러.</h2><p class="lead">12월 10일 목요일 저녁 7시, 아이플렉스에서 기다릴게요.</p><a class="btn o" href="#apply">사전 신청하기 <i>↗</i></a></div>
+    <div><h2 class="h2">가짜를 벗고,<br>진짜 나를 만나러.</h2><p class="lead">12월 10일 목요일 저녁 7시, 아이플렉스에서 기다릴게요.</p><a class="btn o" href="#program">프로그램 신청하기 <i>↗</i></a></div>
     <div class="fc">
       <div><p class="mono">Sitemap</p><a href="#program">프로그램</a><a href="#about">소개</a><a href="#questions">네 개의 질문</a><a href="#info">안내</a><a href="#faq">FAQ</a></div>
       <div><p class="mono">Date</p><span>2026.12.10 (목)</span><span>19:00</span></div>
@@ -583,6 +591,33 @@ body:not(.pvmode) #progView{display:none}
 @media(max-width:820px){#progView .pvag{grid-template-columns:1fr}}
 @media(max-width:520px){#progView .pvnav .logo em{display:none}#progView .pvnav .btn{padding-left:14px;font-size:14px}}
 </style>
+<style>
+.pvfree{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line)}
+.pfg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,80px);align-items:center}
+.pfg .lead b{color:var(--fg,#f2efe9);font-weight:600}
+.esg{display:grid;gap:12px}
+.eg{position:relative;display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.eg>b{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:1px solid var(--line);font:600 28px/1 "Pretendard Variable",Pretendard,sans-serif}
+.eg strong{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
+.eg strong em{font-style:normal;font-size:11px;color:var(--dim);margin-left:6px;letter-spacing:.04em}
+.eg span{color:var(--dim);font-size:14px}
+.eg.on{border-color:var(--acc);background:linear-gradient(135deg,rgba(255,90,31,.14),var(--card) 60%)}
+.eg.on>b{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+.eg>i{position:absolute;top:12px;right:14px;white-space:nowrap;font-style:normal;font-size:10px;color:var(--acc);letter-spacing:.06em}
+.sup{margin-top:clamp(48px,6vw,80px);padding-top:clamp(40px,5vw,64px);border-top:1px dashed var(--line)}
+.suph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:20px 40px;align-items:end;margin-bottom:28px}
+.suph .tag{grid-column:1/-1;margin:0}
+.h3s{font:600 clamp(26px,3.2vw,40px)/1.15 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;margin:0}
+.supg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,28px);display:flex;flex-direction:column;gap:10px}
+.sp>span{align-self:flex-start;font-size:11px;letter-spacing:.06em;color:var(--acc);border:1px solid rgba(255,90,31,.4);border-radius:999px;padding:4px 10px}
+.sp h4{margin:4px 0 0;font-size:clamp(17px,1.6vw,20px);font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.sp p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.7}
+.sp em{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-style:normal;font-size:11px;color:var(--dim);letter-spacing:.02em}
+.supnote{margin:16px 0 0;font-size:11px;color:var(--dim)}
+@media(max-width:820px){.pfg{grid-template-columns:1fr}.suph{grid-template-columns:1fr}.supg{grid-template-columns:1fr}}
+@media(max-width:420px){.eg{gap:14px;padding:16px}.eg>b{width:46px;height:46px;font-size:22px}.eg>i{position:static;align-self:flex-start;margin-left:auto}}
+</style>
 <div id="progView">
   <div class="blayer" id="pv_layer" aria-hidden="true"></div>
   <nav class="nav pvnav" aria-label="프로그램 메뉴"><div class="wrap">
@@ -599,11 +634,35 @@ body:not(.pvmode) #progView{display:none}
     <div class="pgrid" id="pv_grid"></div>
     <p class="sample mono" id="pv_sample" hidden>※ 위 프로그램 내용은 예시예요. 실제 프로그램이 정해지면 바뀝니다.</p>
   </div></section>
+  <section class="pvfree" id="pv_free"><div class="wrap"><div class="pfg">
+    <div>
+      <p class="tag mono"><b>[02]</b> 운영 방식</p>
+      <h2 class="h2"><span class="acc">ESG 경영</span>과<br><span class="acc">인문학 지원 제도</span> 같은<br>지원으로 진행됩니다.</h2>
+      <p class="lead" style="margin-top:18px">이 프로그램은 <b>ESG 경영</b>의 하나로 진행돼요. ESG는 환경(Environment), 사회(Social), 지배구조(Governance)의 앞 글자를 딴 말이에요. 기업이 이익만 좇지 않고 환경과 사회에 대한 책임, 투명하고 공정한 운영까지 함께 생각하며 경영하는 방식을 뜻해요.</p>
+      <p class="lead" style="margin-top:14px">그중에서도 <span class="acc">사회(S)에 대한 책임</span>을 실천하는 지원에, 시민의 인문학 활동을 돕는 <span class="acc">인문학 지원 제도</span>가 함께 더해져 운영돼요. 누구나 비용 부담 없이 인문학을 만나고 진짜 나를 찾는 시간을 가질 수 있도록, 참가하시는 분께는 따로 비용을 받지 않아요.</p>
+    </div>
+    <div class="esg">
+      <div class="eg"><b>E</b><div><strong>환경 <em class="mono">Environment</em></strong><span>자원을 아끼고 환경을 지키는 책임</span></div></div>
+      <div class="eg on"><b>S</b><div><strong>사회 <em class="mono">Social</em></strong><span>사람과 지역 사회에 도움이 되는 책임</span></div><i class="mono">이 프로그램</i></div>
+      <div class="eg"><b>G</b><div><strong>지배구조 <em class="mono">Governance</em></strong><span>투명하고 공정하게 운영하는 책임</span></div></div>
+    </div>
+  </div>
+  <div class="sup" id="pv_sup">
+    <div class="suph"><p class="tag mono"><b>[02]</b> 운영 방식 · 인문학 지원 제도</p><h3 class="h3s">인문학 강연은 이런 제도가<br>함께 뒷받침해요.</h3><p class="lead" style="font-size:15px">우리나라에는 시민 누구나 인문학을 가까이 누릴 수 있도록 강연과 프로그램을 돕는 법과 공공 지원, 기업 후원 제도가 마련돼 있어요.</p></div>
+    <div class="supg">
+      <article class="sp"><span class="mono">법률</span><h4>인문학 및 인문정신문화의 진흥에 관한 법률</h4><p>2016년 시행된 법으로, 국가가 시민의 인문 향유 활동과 인문 프로그램을 지원하도록 정하고 있어요. 교육부와 문화체육관광부가 5년마다 진흥 기본계획을 세워요.</p><em class="mono">교육부 · 문화체육관광부</em></article>
+      <article class="sp"><span class="mono">공공 지원</span><h4>길 위의 인문학 · 지혜학교 · 모두의 인문학</h4><p>도서관, 지역 서점, 사회복지시설 같은 생활 가까운 곳에서 인문 강연과 프로그램을 열 수 있도록 돕는 공모 사업이에요. 2026년에는 전국 1,200개 프로그램을 지원했어요.</p><em class="mono">문화체육관광부 · 한국문화예술교육진흥원 · 한국도서관협회</em></article>
+      <article class="sp"><span class="mono">공공 지원</span><h4>지역인문실천 프로젝트</h4><p>인문학으로 지역 사회의 고민을 함께 풀어가는 단체의 활동을 돕는 사업이에요. 2026년에는 10개 단체를 골라 지원했어요.</p><em class="mono">문화체육관광부 · 한국문화예술교육진흥원</em></article>
+      <article class="sp"><span class="mono">기업 후원 · ESG</span><h4>메세나와 예술기업 매칭펀드</h4><p>기업이 사회 공헌으로 문화예술을 후원하는 활동을 메세나라고 해요. 기업이 후원한 금액에 공공 기관이 지원금을 더해 주는 매칭펀드 제도도 함께 운영돼요.</p><em class="mono">한국메세나협회 · 한국문화예술위원회</em></article>
+    </div>
+    <p class="supnote mono">※ 2026년 공개된 정부 · 기관 자료를 바탕으로 정리한 제도 소개예요.</p>
+  </div>
+  </div></section>
   <section class="pvapply" id="pv_apply"><div class="wrap"><div class="pvag">
     <div>
-      <p class="tag mono"><b>[02]</b> 프로그램 신청</p>
+      <p class="tag mono"><b>[03]</b> 프로그램 신청</p>
       <h2 class="h2">함께할 <span class="acc">다음 이야기</span>를 신청해요.</h2>
-      <p class="lead" style="margin-top:18px">신청하신 분께 프로그램 일정과 장소를 연락처로 따로 안내해 드려요.</p>
+      <p class="lead" style="margin-top:18px">지원으로 운영돼 따로 내실 비용은 없어요. 신청하신 분께 프로그램 일정과 장소를 연락처로 따로 안내해 드려요.</p>
     </div>
     <div>
       <form id="pv_f" novalidate>
@@ -758,6 +817,9 @@ const setPicked=(n,vals)=>document.querySelectorAll(`input[name=${n}]`).forEach(
 // GitHub Pages 등 다른 곳에 올릴 때: 구글 시트 Apps Script 웹 앱 주소를 아래에 넣으세요.
 const CONFIG={SHEET_API:"https://script.google.com/macros/s/AKfycbyl9SZHD_apcJkOUXX8_0djXUYAQMGcA60UG11rsNFfKASVc1udMhuau1-6WfE6VaTj/exec"};
 const API=(CONFIG.SHEET_API||"").trim();
+// 사전 신청 마감: 다시 열려면 false 로 바꾸세요
+const APPLY_CLOSED=true;
+if(APPLY_CLOSED)document.body.classList.add("applyclosed");
 let db=null,uid=null,usr=null,mode="none"; // "claude" | "sheet" | "none"
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const myKey=(()=>{let k=LS.get("hm_key");if(!k){k=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));LS.set("hm_key",k)}return k})();
@@ -793,7 +855,7 @@ function fill(v){$("name").value=v.name||"";$("contact").value=v.contact||"";$("
 function showDone(n){$("doneName").textContent=n||"";$("f").style.display="none";$("done").style.display="block"}
 $("edit").addEventListener("click",()=>{$("done").style.display="none";$("f").style.display="grid";msg("");$("name").focus()});
 
-$("f").addEventListener("submit",async e=>{
+$("f").addEventListener("submit",async e=>{if(APPLY_CLOSED){e.preventDefault();return}
   e.preventDefault();
   const w=picked("w"),etcTxt=etcIn.value.trim();
   const bd=birthISO($("birth").value);
@@ -845,11 +907,10 @@ if(document.documentElement.classList.contains("touch")){
     const c=e.target.closest&&e.target.closest(".spot");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
 }
 
-// ===== 빌드 이펙트: 커서들이 섹션을 하나씩 '만드는' 연출 =====
+// ===== 빌드 이펙트: 커서들이 섹션을 하나씩 '만드는' 연출 (다시 재생 가능) =====
 const ROOT=document.documentElement;
-let stopBuild=()=>{};
-(function(){
-  if(!ROOT.classList.contains("build"))return;
+const mainFx=(()=>{
+  if(!ROOT.classList.contains("build"))return {start(){},stop(){}};
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const CREW=[["기획","#f5c84b"],["디자인","#ff5fa2"],["원고","#4f8cff"],["방청객","#3ecf72"],["강연자","#ff5a1f"]];
   const PLAN=[
@@ -862,54 +923,58 @@ let stopBuild=()=>{};
     ["footer",[["footer .h2","type"],["footer .lead","type"],["footer .fg .btn","box"],["footer .fc","box"]]]
   ];
   const layer=$("blayer");
-  const texts=new Map();let skip=false,io=null;
-  const plans=PLAN.map(([sel,items])=>({el:document.querySelector(sel),done:false,items:items.map(([q,m])=>[document.querySelector(q),m]).filter(x=>x[0])})).filter(p=>p.el);
-  // 준비: 상자는 숨기고 글은 비운다
+  const plans=PLAN.map(([sel,items])=>({el:document.querySelector(sel),done:false,fast:false,items:items.map(([q,m])=>[document.querySelector(q),m]).filter(x=>x[0])})).filter(p=>p.el);
+  // 글자를 한 글자씩 감싸 둠 (높이가 변하지 않게 '투명→보이기'로 타이핑)
+  const spans=new Map();
   plans.forEach(p=>p.items.forEach(([el,m])=>{
     if(m==="box"){el.classList.add("bt");return}
     const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=w.nextNode())if(n.textContent.trim())nodes.push(n);
-    const spans=[];nodes.forEach(x=>{const f=document.createDocumentFragment();for(const ch of x.textContent){const sp=document.createElement("span");sp.className="tc";sp.textContent=ch;f.appendChild(sp);spans.push(sp)}x.parentNode.replaceChild(f,x)});
-    texts.set(el,{spans});
+    const list=[];nodes.forEach(x=>{const f=document.createDocumentFragment();for(const ch of x.textContent){const sp=document.createElement("span");sp.className="tc";sp.textContent=ch;f.appendChild(sp);list.push(sp)}x.parentNode.replaceChild(f,x)});
+    spans.set(el,list);
   }));
   const ARROW='<svg viewBox="0 0 16 16"><path d="M1 1l13 5.5-5.6 1.7L6.6 14z" fill="currentColor" stroke="#111" stroke-width="1"/></svg>';
-  const curs=CREW.map(([name,c],i)=>{const d=document.createElement("div");d.className="cur";d.style.setProperty("--c",c);d.style.color=c;d.innerHTML=ARROW+'<span class="ib"></span><b></b>';d.querySelector("b").textContent=name;layer.appendChild(d);const x=innerWidth*(.15+.17*i),y=scrollY+innerHeight*(.25+.12*(i%3));d.style.transform=`translate(${x}px,${y}px)`;return d});
+  let run=0,curs=[],io=null,queue=[],busy=false,current=null;
   const move=(c,x,y)=>c.style.transform=`translate(${x}px,${y}px)`;
   const page=r=>({x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height});
-  function restore(el){const t=texts.get(el);if(!t)return;t.spans.forEach(x=>x.classList.add("v"));texts.delete(el)}
-  async function doBox(c,el,p){
+  const showAll=el=>{const l=spans.get(el);if(l)l.forEach(x=>x.classList.add("v"))};
+  function reset(){plans.forEach(p=>{p.done=false;p.fast=false;p.items.forEach(([el,m])=>{if(m==="box")el.classList.remove("built");else (spans.get(el)||[]).forEach(x=>x.classList.remove("v"))})})}
+  function finishAll(){plans.forEach(p=>{p.done=true;p.items.forEach(([el,m])=>{if(m==="box")el.classList.add("built");else showAll(el)})})}
+  async function doBox(c,el,p,my){
     const r=page(el.getBoundingClientRect());if(!r.w||!r.h||p.fast){el.classList.add("built");return}
-    c.classList.remove("t");move(c,r.x,r.y);await sleep(520);if(skip)return;if(p.fast){el.classList.add("built");return}
-    const color=c.style.getPropertyValue("--c");const b=document.createElement("div");b.className="selb";b.style.setProperty("--c",color);b.style.left=r.x+"px";b.style.top=r.y+"px";b.innerHTML="<i></i><i></i><i></i><i></i><em></em>";b.querySelector("em").textContent=`${Math.round(r.w)} × ${Math.round(r.h)}`;layer.appendChild(b);
-    b.offsetWidth;b.style.width=r.w+"px";b.style.height=Math.min(r.h,innerHeight*1.2)+"px";b.classList.add("go");move(c,r.x+r.w,r.y+Math.min(r.h,innerHeight*1.2));
+    c.classList.remove("t");move(c,r.x,r.y);await sleep(520);if(my!==run)return;if(p.fast){el.classList.add("built");return}
+    const b=document.createElement("div");b.className="selb";b.style.setProperty("--c",c.style.getPropertyValue("--c"));b.style.left=r.x+"px";b.style.top=r.y+"px";b.innerHTML="<i></i><i></i><i></i><i></i><em></em>";b.querySelector("em").textContent=`${Math.round(r.w)} × ${Math.round(r.h)}`;layer.appendChild(b);
+    const h=Math.min(r.h,innerHeight*1.2);b.offsetWidth;b.style.width=r.w+"px";b.style.height=h+"px";b.classList.add("go");move(c,r.x+r.w,r.y+h);
     await sleep(480);el.classList.add("built");await sleep(260);b.classList.add("out");setTimeout(()=>b.remove(),400);
   }
-  async function doType(c,el,p){
-    const t=texts.get(el);if(!t)return;if(p.fast){restore(el);return}c.classList.add("t");
-    const r0=page(el.getBoundingClientRect());move(c,r0.x-2,r0.y+2);await sleep(480);
-    const sp=t.spans,per=Math.max(1,Math.ceil(sp.length/40));
-    for(let j=0;j<sp.length;j+=per){if(skip||!texts.has(el))return;if(p.fast){restore(el);return}
-      const last=sp[Math.min(sp.length,j+per)-1];for(let k2=j;k2<Math.min(sp.length,j+per);k2++)sp[k2].classList.add("v");
-      const rr=last.getBoundingClientRect();move(c,rr.right+scrollX,rr.top+scrollY+2);
-      await sleep(16)}
-    restore(el);
+  async function doType(c,el,p,my){
+    const sp=spans.get(el)||[];if(!sp.length)return;if(p.fast){showAll(el);return}
+    c.classList.add("t");const r0=page(el.getBoundingClientRect());move(c,r0.x-2,r0.y+2);await sleep(480);
+    const per=Math.max(1,Math.ceil(sp.length/40));
+    for(let j=0;j<sp.length;j+=per){if(my!==run)return;if(p.fast){showAll(el);return}
+      const end=Math.min(sp.length,j+per);for(let k2=j;k2<end;k2++)sp[k2].classList.add("v");
+      const rr=sp[end-1].getBoundingClientRect();move(c,rr.right+scrollX,rr.top+scrollY+2);await sleep(16)}
+    showAll(el);
   }
-  let current=null;
-  async function build(p){
-    current=p;
-    const lanes=curs.map(()=>[]);p.items.forEach((it,i)=>lanes[i%lanes.length].push(it));
-    await Promise.all(lanes.map(async(l,i)=>{await sleep(i*150);for(const [el,m] of l){if(skip)return;await (m==="box"?doBox(curs[i],el,p):doType(curs[i],el,p))}}));
+  async function build(p,my){
+    current=p;const lanes=curs.map(()=>[]);p.items.forEach((it,i)=>lanes[i%lanes.length].push(it));
+    await Promise.all(lanes.map(async(l,i)=>{await sleep(i*150);for(const [el,m] of l){if(my!==run)return;await (m==="box"?doBox(curs[i],el,p,my):doType(curs[i],el,p,my))}}));
     p.done=true;
   }
-  const queue=[];let running=false;
-  async function pump(){if(running)return;running=true;while(queue.length&&!skip){await build(queue.shift())}running=false;if(plans.every(p=>p.done))finish()}
-  function finish(){skip=true;io&&io.disconnect();document.querySelectorAll(".bt").forEach(e=>e.classList.add("built"));[...texts.keys()].forEach(restore);curs.forEach(c=>c.style.opacity=0);setTimeout(()=>{layer.innerHTML=""},450);ROOT.classList.remove("build")}
-  stopBuild=finish;
-  try{
-    io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const p=plans.find(x=>x.el===e.target);if(p&&!p.done&&!queue.includes(p)){const off=x=>{const r=x.el.getBoundingClientRect();return r.bottom<0||r.top>innerHeight};if(current&&current!==p&&!current.done&&off(current))current.fast=true;queue.forEach(q=>{if(off(q))q.fast=true});queue.push(p);io.unobserve(e.target);pump()}}),{rootMargin:"0px 0px -22% 0px"});
-    plans.forEach(p=>io.observe(p.el));
-  }catch(e){finish()}
-  setTimeout(()=>{if(!skip&&!running&&!queue.length&&plans.every(p=>p.done))finish()},100);
+  async function pump(my){if(busy)return;busy=true;while(queue.length&&my===run){await build(queue.shift(),my)}busy=false;if(my===run&&plans.every(p=>p.done))end()}
+  function end(){io&&io.disconnect();curs.forEach(c=>c.style.opacity=0);setTimeout(()=>{if(!busy)layer.innerHTML=""},450);ROOT.classList.remove("build")}
+  function start(){
+    stop();const my=++run;reset();ROOT.classList.add("build");layer.innerHTML="";queue=[];busy=false;current=null;
+    curs=CREW.map(([name,c],i)=>{const d=document.createElement("div");d.className="cur";d.style.setProperty("--c",c);d.style.color=c;d.innerHTML=ARROW+'<span class="ib"></span><b></b>';d.querySelector("b").textContent=name;layer.appendChild(d);move(d,innerWidth*(.15+.17*i),scrollY+innerHeight*(.25+.12*(i%3)));return d});
+    try{
+      io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||my!==run)return;const p=plans.find(x=>x.el===e.target);if(p&&!p.done&&!queue.includes(p)){const off=x=>{const r=x.el.getBoundingClientRect();return r.bottom<0||r.top>innerHeight};if(current&&current!==p&&!current.done&&off(current))current.fast=true;queue.forEach(q=>{if(off(q))q.fast=true});queue.push(p);io.unobserve(e.target);pump(my)}}),{rootMargin:"0px 0px -22% 0px"});
+      plans.forEach(p=>io.observe(p.el));
+    }catch(e){stop()}
+  }
+  function stop(){run++;io&&io.disconnect();finishAll();layer.innerHTML="";curs=[];busy=false;queue=[];ROOT.classList.remove("build")}
+  return {start,stop};
 })();
+let stopBuild=()=>mainFx.stop();
+mainFx.start();
 
 // ===== 운영자 로그인 + 운영자 화면 =====
 const OP=$("op"),LG=$("login");
@@ -1045,6 +1110,8 @@ const pvFx=(()=>{
   const PLAN=[
     {el:"#progView .pvhero",items:[[".pvnav .right","box"],[".pvhero .badge","box"],[".pvh1","type"],[".pvhero .lead","type"]]},
     {el:"#pv_grid",items:[["#progView .phead .tag","type"],["#progView .phead .h2","type"],["#progView .phead .lead","type"],...[...document.querySelectorAll("#pv_grid .pc")].map((c,i)=>[`#pv_grid .pc:nth-child(${i+1})`,"box"])]},
+    {el:"#pv_free",items:[["#pv_free .tag","type"],["#pv_free .h2","type"],["#pv_free .esg .eg:nth-child(1)","box"],["#pv_free .esg .eg:nth-child(2)","box"],["#pv_free .esg .eg:nth-child(3)","box"]]},
+    {el:"#pv_sup",items:[["#pv_sup .tag","type"],["#pv_sup .h3s","type"],[".supg .sp:nth-child(1)","box"],[".supg .sp:nth-child(2)","box"],[".supg .sp:nth-child(3)","box"],[".supg .sp:nth-child(4)","box"]]},
     {el:"#pv_apply",items:[["#pv_apply .tag","type"],["#pv_apply .h2","type"],["#pv_apply .lead","type"],["#pv_f","box"]]}
   ];
   const plans=PLAN.map(p=>({el:document.querySelector(p.el),items:p.items.map(([q,m])=>[document.querySelector(q),m]).filter(x=>x[0])})).filter(p=>p.el);
@@ -1102,7 +1169,7 @@ function showProgram(on){
   if(on){stopBuild();if(inOp)exitOp()}
   document.body.classList.toggle("pvmode",on);
   const html=document.documentElement,sb=html.style.scrollBehavior;html.style.scrollBehavior="auto";scrollTo(0,0);html.style.scrollBehavior=sb;
-  if(on)requestAnimationFrame(()=>pvFx.start());else pvFx.stop();
+  if(on)requestAnimationFrame(()=>pvFx.start());else{pvFx.stop();requestAnimationFrame(()=>mainFx.start())}
   document.title=on?"「혼모노」 이후 프로그램":"2026 인문학 강연회 「혼모노」";
 }
 const routeAll=()=>{if(location.hash==="#program")showProgram(true);else{showProgram(false);route()}};
